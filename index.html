@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Oniréa — Prototype onboarding testable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#141736;--night2:#262B5E;--accent:#2230D8;--accent-soft:#EEF0FF;
+  --ink:#1D1B2E;--muted:#716C80;--warm:#F2A950;--warm-soft:#FFD98E;--cream:#FFFBF1;
+  --line:rgba(20,23,54,.12);
+  --lab-bg:#E7E5F1;--lab-panel:#FFFFFF;--lab-ink:#23203C;--lab-muted:#6E6884;--lab-line:rgba(20,23,54,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{--lab-bg:#0C0D20;--lab-panel:#1B1C38;--lab-ink:#EDEAF8;--lab-muted:#A5A0BE;--lab-line:rgba(255,255,255,.14)}
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--lab-bg);color:var(--lab-ink);font-family:Manrope,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+input,textarea{font:inherit}
+
+/* ---------- Barre d'outils du prototype ---------- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px 4px;max-width:1060px;width:100%;margin:0 auto}
+.brand{font-weight:800;font-size:14px;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:9px}
+.brand .bdot{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFDF5,#FFD98E 52%,#F2A950);box-shadow:0 0 9px 2px rgba(255,180,90,.55)}
+.counter{font-size:12.5px;font-weight:700;color:var(--lab-muted)}
+.counter b{color:var(--lab-ink)}
+.tbtn{min-height:40px;padding:9px 15px;border-radius:999px;background:var(--lab-panel);border:1px solid var(--lab-line);font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:7px;transition:transform .3s cubic-bezier(.34,1.5,.64,1),border-color .25s ease,opacity .25s ease}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn:active{transform:scale(.96)}
+.tbtn[disabled]{opacity:.35;pointer-events:none}
+.tbtn.primary{background:var(--night);color:#fff;border-color:var(--night)}
+@media (prefers-color-scheme: dark){.tbtn.primary{background:#EDEAF8;color:#141736;border-color:#EDEAF8}}
+
+/* ---------- Scène & téléphone ---------- */
+.stage-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 10px 14px;width:100%}
+.phone{position:relative;width:min(400px,calc(100vw - 16px));height:100%;max-height:872px;min-height:470px;background:#12142B;border-radius:48px;padding:9px;box-shadow:0 30px 60px -24px rgba(10,11,34,.55),inset 0 0 0 2px #33365E}
+.stage{position:relative;height:100%;border-radius:40px;overflow:hidden;background:var(--cream)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding:14px 22px 12px;color:var(--ink);background:var(--cream);text-align:center;overflow:hidden}
+.scr.active{display:flex}
+.stage.fwd .scr.active{animation:scrInF .5s cubic-bezier(.22,.9,.3,1) both}
+.stage.back .scr.active{animation:scrInB .5s cubic-bezier(.22,.9,.3,1) both}
+@keyframes scrInF{from{opacity:0;transform:translateX(34px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes scrInB{from{opacity:0;transform:translateX(-34px) scale(.992)}to{opacity:1;transform:none}}
+.bg-white{background:#fff}
+.bg-night{background:linear-gradient(180deg,var(--night),var(--night2));color:#F5F3FF}
+.bg-night .sub{color:#B9BDE0}.bg-night .kick{color:var(--warm-soft)}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#12142B;border-radius:999px;z-index:6}
+.status{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;position:relative;z-index:5}
+.status i{width:22px;height:10px;border:1.5px solid currentColor;border-radius:3px;opacity:.65}
+.backbtn{position:absolute;top:44px;left:12px;z-index:8;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(20,23,54,.08);display:grid;place-items:center;font-size:19px;font-weight:800;color:var(--ink);transition:transform .3s cubic-bezier(.34,1.5,.64,1),background .25s ease}
+.backbtn:active{transform:scale(.9)}
+.bg-night .backbtn,.arrival .backbtn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.2)}
+.body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;padding-top:20px;min-height:0}
+.sp{flex:1}
+.body>*{animation:rise .85s cubic-bezier(.34,1.35,.64,1) both}
+.body>*:nth-child(2){animation-delay:.06s}.body>*:nth-child(3){animation-delay:.12s}.body>*:nth-child(4){animation-delay:.18s}.body>*:nth-child(5){animation-delay:.24s}.body>*:nth-child(6){animation-delay:.3s}.body>*:nth-child(7){animation-delay:.36s}.body>*:nth-child(8){animation-delay:.42s}
+@keyframes rise{0%{opacity:0;transform:translateY(18px) scale(.965)}55%{opacity:1;transform:translateY(-4px) scale(1.012)}78%{transform:translateY(2px) scale(.998)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.title .w{display:inline-block;opacity:0;transform:translateY(9px);animation:wordIn .55s cubic-bezier(.34,1.45,.64,1) forwards;animation-delay:calc(var(--i)*68ms + .1s)}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.kick{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent);margin:0}
+.title{font-size:21.5px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:12px 0 0;max-width:260px}
+.sub{font-size:13.5px;line-height:1.55;color:var(--muted);margin:10px auto 0;max-width:235px;font-weight:600}
+.cta{width:100%;height:52px;min-height:52px;flex:0 0 52px;border-radius:999px;background:var(--night);color:#fff;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -12px rgba(20,23,54,.55);transition:transform .38s cubic-bezier(.34,1.5,.64,1),box-shadow .25s ease,background .25s ease}
+.cta:hover{transform:translateY(-1px)}
+.cta:active{transform:scale(.965)}
+.cta.light{background:#fff;color:var(--night)}
+.link{margin-top:12px;font-size:12.5px;font-weight:800;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding:8px 6px;min-height:36px}
+.homebar{width:108px;height:4px;background:rgba(40,30,20,.3);border-radius:99px;margin:8px auto 0;position:relative;z-index:5;flex:0 0 4px}
+.bg-night .homebar,.arrival .homebar{background:rgba(255,255,255,.35)}
+
+/* ---------- Lueur ---------- */
+.lueur{position:relative;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;flex:0 0 auto}
+.lueur .halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,196,107,.5) 0%,rgba(255,196,107,.16) 46%,rgba(255,196,107,0) 70%);animation:breathe 4.5s ease-in-out infinite}
+.lueur .core{position:relative;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFDF5,#FFD98E 48%,#F2A950);box-shadow:0 0 18px 4px rgba(255,180,90,.5);animation:drift 6s ease-in-out infinite}
+.lueur .trail{position:absolute;right:52%;top:50%;width:52px;height:1.5px;border-radius:99px;background:linear-gradient(90deg,rgba(242,169,80,0),rgba(242,169,80,.65));transform:translateY(-50%);animation:trailfade 4.5s ease-in-out infinite}
+.lueur.big{width:118px;height:118px}.lueur.big .core{width:26px;height:26px}.lueur.big .trail{width:88px}
+.lueur.small{width:36px;height:36px}.lueur.small .core{width:9px;height:9px;box-shadow:0 0 10px 2px rgba(255,180,90,.5)}.lueur.small .trail{width:26px}
+@keyframes breathe{0%,100%{transform:scale(.88);opacity:.65}50%{transform:scale(1.1);opacity:1}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes trailfade{0%,100%{opacity:.35}50%{opacity:.85}}
+
+/* ---------- Arrivée : le ciel est l'écran ---------- */
+.scr.arrival{background:linear-gradient(180deg,#0D1030 0%,#232862 34%,#54406E 62%,#B96F57 84%,#E8A87C 108%);background-size:100% 190%;animation:arrivalShift 16s ease-in-out infinite alternate;color:#F5F3FF;padding-left:0;padding-right:0}
+.scr.arrival .status{padding:0 22px}
+.scr.arrival .body{padding-left:22px;padding-right:22px}
+@keyframes arrivalShift{from{background-position:50% 0%}to{background-position:50% 42%}}
+.a-sky{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;animation:skySway 18s ease-in-out infinite alternate}
+@keyframes skySway{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.a-star{position:absolute;left:var(--x);top:var(--y);width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:#FFFDF2;box-shadow:0 0 6px 1px rgba(255,246,214,.65);animation:twinkle var(--t,3.4s) ease-in-out var(--d,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.65)}50%{opacity:1;transform:scale(1.15)}}
+.a-moon{position:absolute;top:40px;right:14px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#FFFDF4,#FFE9B8 52%,#F5C97E);box-shadow:0 0 16px 5px rgba(255,214,140,.35),0 0 38px 12px rgba(255,196,107,.14);animation:moonFloat 9s ease-in-out infinite}
+@keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.a-shoot{position:absolute;top:64px;left:16px;width:74px;height:2px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,0),#FFF6DC);transform:rotate(-24deg);opacity:0;animation:shoot 8s ease-in infinite}
+.a-shoot:after{content:"";position:absolute;right:-1px;top:50%;width:5px;height:5px;border-radius:50%;background:#FFFDF4;transform:translateY(-50%);box-shadow:0 0 8px 2px rgba(255,246,214,.8)}
+@keyframes shoot{0%,58%{opacity:0;transform:rotate(-24deg) translateX(0)}64%{opacity:1}78%,100%{opacity:0;transform:rotate(-24deg) translateX(118px)}}
+.a-shoot.s2{top:118px;left:auto;right:26px;width:52px;animation-duration:11s;animation-delay:3.4s}
+.a-mist{position:absolute;left:-18%;width:72%;height:44px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,226,196,.34),rgba(255,226,196,0) 68%);filter:blur(7px);animation:mistDrift 11s ease-in-out infinite alternate}
+.a-mist.m1{top:24%}.a-mist.m2{top:31%;left:38%;animation-duration:14s;animation-delay:-6s;opacity:.7}
+@keyframes mistDrift{from{transform:translateX(-14px)}to{transform:translateX(26px)}}
+.a-dawn{position:absolute;left:-12%;right:-12%;bottom:-46px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(255,190,110,.62),rgba(242,169,80,.22) 52%,rgba(242,169,80,0) 74%);animation:dawnPulse 7s ease-in-out infinite}
+@keyframes dawnPulse{0%,100%{opacity:.65;transform:scaleY(.92)}50%{opacity:1;transform:scaleY(1.06)}}
+.a-flight{position:absolute;inset:0;width:100%;height:30%}
+.a-flight path{stroke-dasharray:3 7;animation:dashmove 13s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-180}}
+.a-lueur{position:absolute;left:0;top:0;width:64px;height:64px;animation:travel 11s ease-in-out infinite alternate}
+.a-lueur .halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,196,107,.55) 0%,rgba(255,196,107,.16) 46%,rgba(255,196,107,0) 70%);animation:breathe 4.5s ease-in-out infinite}
+.a-lueur .core{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFDF5,#FFD98E 48%,#F2A950);box-shadow:0 0 18px 5px rgba(255,180,90,.55)}
+@keyframes travel{0%{transform:translate(14px,82px)}55%{transform:translate(118px,50px)}100%{transform:translate(224px,26px)}}
+.arrival .sky-gap{flex:0 1 18%;min-height:8px}
+.arrival .kick{color:var(--warm-soft)}
+.arrival .title{color:#FFF9EC;text-shadow:0 2px 22px rgba(13,16,48,.35);font-size:22px;line-height:1.3;max-width:250px;margin-left:auto;margin-right:auto}
+.arrival .sub{color:#D9DBF2}
+.arrival .link{color:#E4E6FF}
+.skycard{display:flex;gap:12px;align-items:center;width:100%;margin-top:16px;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:left}
+.skycard b{font-size:13.5px}.skycard small{display:block;color:var(--muted);font-weight:600;font-size:12px;line-height:1.4;margin-top:2px}
+.skycard.glass{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);color:#FFF9EC;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:cardFloat 7s ease-in-out infinite}
+.skycard.glass small{color:#C9CCEA}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:var(--accent)}
+.dot.warm{background:var(--warm);box-shadow:0 0 8px 1px rgba(242,169,80,.55);animation:breathe 4.5s ease-in-out infinite}
+.dot.lav{background:#8B7FD4}.dot.sage{background:#7FA98C}.dot.rose{background:#D89A8E}
+
+/* ---------- Feuille qui remonte sur un visuel ---------- */
+.visual{position:relative;height:118px;flex:0 0 118px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#262B5E 0%,#7A5A78 62%,#E8A87C 130%);margin-top:12px;animation:visualIn .9s cubic-bezier(.34,1.25,.64,1) both}
+@keyframes visualIn{from{opacity:.6;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+.visual:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 26%,rgba(255,255,255,.8) 1px,transparent 1.5px),radial-gradient(circle at 72% 18%,rgba(255,255,255,.55) 1px,transparent 1.5px),radial-gradient(circle at 52% 44%,rgba(255,255,255,.45) 1px,transparent 1.5px)}
+.visual:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,rgba(255,248,235,0),rgba(255,246,230,.6));z-index:1}
+.visual span{position:absolute;left:16px;bottom:42px;z-index:2;color:#FFF6E8;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.visual .vlueur{position:absolute;right:20px;top:16px;z-index:2}
+.visual.peach{background:linear-gradient(180deg,#F6C79B 0%,#F2A950 55%,#E88B7D 130%)}
+.visual.peach:before{background-image:radial-gradient(circle at 24% 30%,rgba(255,255,255,.7) 1px,transparent 1.5px),radial-gradient(circle at 68% 22%,rgba(255,255,255,.5) 1px,transparent 1.5px)}
+.visual.peach span{color:#5C3418}
+.sheet{position:relative;z-index:3;background:linear-gradient(180deg,rgba(255,251,241,.88),rgba(255,247,233,.95) 52%,rgba(255,244,226,.97));backdrop-filter:blur(10px) saturate(1.06);-webkit-backdrop-filter:blur(10px) saturate(1.06);border:1px solid rgba(255,255,255,.65);border-bottom:none;border-radius:28px 28px 0 0;margin:-30px -6px -12px;padding:20px 18px 14px;flex:1;display:flex;flex-direction:column;align-items:center;box-shadow:0 -12px 30px -18px rgba(101,58,32,.22);animation:sheetUp .95s cubic-bezier(.34,1.3,.64,1) both;min-height:0}
+@keyframes sheetUp{0%{opacity:.3;transform:translateY(44px) scale(.985)}55%{opacity:1;transform:translateY(-5px) scale(1.002)}78%{transform:translateY(2px)}100%{opacity:1;transform:none}}
+.sheet .prog{width:100%;height:18px;background:radial-gradient(circle,rgba(20,23,54,.20) 1.3px,transparent 1.7px) 0 50%/11px 5px repeat-x;margin-bottom:12px;flex:0 0 18px;position:relative}
+.sheet .prog i{display:block;height:3px;position:relative;top:7px;background:var(--accent);border-radius:99px;transition:width 1s cubic-bezier(.22,.9,.3,1)}
+.sheet .prog i:after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFDF5,#FFD98E 52%,#F2A950);box-shadow:0 0 11px 3px rgba(255,180,90,.65);animation:breathe 3.2s ease-in-out infinite}
+.sheet .title{text-align:left;align-self:flex-start;font-size:20.5px}
+.sheet .kick{align-self:flex-start}
+.sheet .sub{align-self:flex-start;margin-left:0;text-align:left}
+.sheet .cta{margin-top:14px}
+
+/* ---------- Options & cartes ---------- */
+.opts{width:100%;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:13px 15px;background:rgba(255,255,255,.66);border:1.5px solid var(--line);border-radius:16px;text-align:left;font-weight:700;font-size:15px;color:var(--ink);transition:border-color .25s ease,background .25s ease,transform .38s cubic-bezier(.34,1.5,.64,1);animation:rise .6s cubic-bezier(.22,.61,.36,1) both}
+.opts .opt:nth-child(2){animation-delay:.07s}.opts .opt:nth-child(3){animation-delay:.14s}.opts .opt:nth-child(4){animation-delay:.21s}
+.opt:active{transform:scale(.965)}
+.opt .ck{margin-left:auto;width:23px;height:23px;border-radius:50%;border:1.5px solid rgba(20,23,54,.22);flex:0 0 23px;display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent;transition:background .25s ease,border-color .25s ease,color .25s ease}
+.opt[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.opt[aria-pressed="true"] .ck{background:var(--accent);border-color:var(--accent);color:#fff}
+.opts.peach .opt[aria-pressed="true"]{background:#FDEEE0;border-color:#E39A5F}
+.opts.peach .opt[aria-pressed="true"] .ck{background:#D9822B;border-color:#D9822B}
+.opts.lav .opt[aria-pressed="true"]{background:#EFEBFA;border-color:#8B7FD4}
+.opts.lav .opt[aria-pressed="true"] .ck{background:#6C5BB5;border-color:#6C5BB5}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+.opt[aria-pressed="true"],.plan[aria-pressed="true"]{animation:pop .45s cubic-bezier(.34,1.5,.64,1)}
+.card{width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;display:flex;gap:12px;align-items:center;text-align:left;margin-top:10px;color:var(--ink);transition:transform .38s cubic-bezier(.34,1.5,.64,1),border-color .25s ease}
+.card:active{transform:scale(.97)}
+.card b{font-size:14px}.card small{display:block;color:var(--muted);font-weight:600;font-size:12px;line-height:1.4;margin-top:2px}
+
+/* ---------- Champs ---------- */
+.field{width:100%;margin-top:16px;background:#FFFCF6;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;min-height:104px;animation:rise .85s cubic-bezier(.34,1.35,.64,1) .18s both}
+.field textarea{width:100%;border:none;background:none;resize:none;outline:none;font-size:14.5px;line-height:1.65;color:#44405A;min-height:76px;padding:0}
+.dictbar{display:none;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;background:var(--night);color:#fff;border-radius:999px;font-size:12.5px;font-weight:700;width:100%}
+.dictbar.on{display:flex;animation:rise .5s cubic-bezier(.34,1.35,.64,1) both}
+.dictbar .bars{display:flex;gap:3px;align-items:center;height:16px}
+.dictbar .bars i{width:3px;border-radius:99px;background:var(--warm-soft);animation:wave 0.9s ease-in-out infinite}
+.dictbar .bars i:nth-child(2){animation-delay:.12s}.dictbar .bars i:nth-child(3){animation-delay:.24s}.dictbar .bars i:nth-child(4){animation-delay:.36s}.dictbar .bars i:nth-child(5){animation-delay:.48s}
+@keyframes wave{0%,100%{height:5px}50%{height:15px}}
+.biginput{font-weight:800;font-size:30px;letter-spacing:-.03em;margin-top:22px;padding:0 2px 12px;border:none;border-bottom:2px solid rgba(20,23,54,.18);width:100%;background:none;color:var(--ink);outline:none;text-align:left;transition:border-color .3s ease}
+.biginput:focus{border-color:var(--accent)}
+.biginput.sm{font-size:24px;margin-top:14px}
+
+/* ---------- Roues de sélection ---------- */
+.wheels{position:relative;display:flex;gap:6px;justify-content:center;margin-top:18px;width:100%}
+.wheel-col{height:126px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:45px 0;flex:0 0 auto}
+.wheel-col::-webkit-scrollbar{display:none}
+.wheel-col button{display:block;width:100%;height:36px;min-height:36px;scroll-snap-align:center;font-size:16px;font-weight:600;color:#A79FB8;padding:0 12px;white-space:nowrap;transition:color .2s ease,font-size .2s ease}
+.wheel-col button.sel{color:var(--ink);font-weight:800;font-size:19px}
+.wheel-band{position:absolute;left:6%;right:6%;top:50%;transform:translateY(-50%);height:38px;border-radius:999px;background:#fff;border:1px solid var(--line);z-index:-1}
+.wheels-wrap{position:relative;width:100%}
+.wheels-wrap:before,.wheels-wrap:after{content:"";position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none}
+.wheels-wrap:before{top:0;background:linear-gradient(180deg,rgba(255,248,236,.95),rgba(255,248,236,0))}
+.wheels-wrap:after{bottom:0;background:linear-gradient(0deg,rgba(255,248,236,.95),rgba(255,248,236,0))}
+.wheelsum{margin-top:12px;font-size:13px;font-weight:800;color:var(--accent)}
+
+/* ---------- Preuve, lecture, engagement ---------- */
+.stat{font-size:74px;font-weight:800;letter-spacing:-.05em;line-height:.95;margin-top:26px;color:var(--night)}
+.stat small{font-size:34px;color:var(--accent);letter-spacing:-.03em}
+.statline{width:44px;height:3px;border-radius:99px;background:var(--warm);margin:22px auto 0}
+.fadein>*{animation:fadeUp 1s cubic-bezier(.22,.61,.36,1) both}
+.fadein>*:nth-child(2){animation-delay:.15s}.fadein>*:nth-child(3){animation-delay:.3s}.fadein>*:nth-child(4){animation-delay:.45s}.fadein>*:nth-child(5){animation-delay:.6s}.fadein>*:nth-child(6){animation-delay:.75s}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(18px) scale(.97)}60%{opacity:1;transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:none}}
+.lecture{text-align:left;font-size:15px;line-height:1.6;font-weight:600;color:#3E3A55;margin-top:16px;width:100%}
+.lecture p{margin:0 0 12px;animation:lecIn 1.1s cubic-bezier(.22,.61,.36,1) both}
+.lecture p:nth-child(2){animation-delay:.55s}
+@keyframes lecIn{from{opacity:0;transform:translateY(10px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.intention{font-size:19.5px;line-height:1.42;font-weight:700;letter-spacing:-.015em;margin:16px 0 0}
+.commit{margin-top:26px;width:100%;min-height:54px;border-radius:999px;background:#fff;color:var(--night);font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .35s ease,color .35s ease,transform .38s cubic-bezier(.34,1.5,.64,1)}
+.commit:active{transform:scale(.965)}
+.commit .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(20,23,54,.3);display:grid;place-items:center;font-size:11px;color:transparent;transition:background .3s ease,border-color .3s ease,color .3s ease}
+.commit.done{background:var(--warm-soft);color:#4A2E10}
+.commit.done .ck{background:#B96F14;border-color:#B96F14;color:#fff}
+.outline{width:100%;min-height:52px;padding:14px;border:1px solid rgba(20,23,54,.16);border-radius:999px;background:#fff;font-size:13.5px;font-weight:800;margin-bottom:10px;color:var(--ink);transition:border-color .25s ease,color .25s ease,transform .38s cubic-bezier(.34,1.5,.64,1)}
+.outline:active{transform:scale(.97)}
+.outline.ok{border-color:#7FA98C;color:#3E6B4C}
+
+/* ---------- Paywall ---------- */
+.badge{display:inline-flex;align-items:center;gap:7px;background:#FFF1D6;border:1px solid rgba(242,169,80,.55);color:#7A4A08;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-top:14px;animation:badgePulse 3.4s ease-in-out infinite}
+@keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.plans{width:100%;margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.plan{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;background:#fff;border:1.5px solid var(--line);border-radius:16px;text-align:left;color:var(--ink);transition:border-color .25s ease,background .25s ease,transform .38s cubic-bezier(.34,1.5,.64,1)}
+.plan:active{transform:scale(.97)}
+.plan .pr{margin-left:auto;text-align:right}.plan .pr b{font-size:17px;letter-spacing:-.02em}.plan .pr small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:1px}
+.plan b{font-size:14.5px}.plan small{display:block;color:var(--muted);font-weight:600;font-size:11.5px;margin-top:1px}
+.plan .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(20,23,54,.22);flex:0 0 22px;display:grid;place-items:center;font-size:11px;font-weight:800;color:transparent;transition:background .25s ease,border-color .25s ease,color .25s ease}
+.plan[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.plan[aria-pressed="true"] .ck{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan .tag{position:absolute;top:-9px;right:14px;background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.fineprint{font-size:11.5px;line-height:1.55;color:var(--muted);font-weight:600;margin:12px 4px 0}
+
+/* ---------- Attente ---------- */
+.loadline{font-size:13.5px;font-weight:700;color:#B9BDE0;min-height:20px;margin-top:14px;transition:opacity .4s ease}
+.loadbar{width:150px;height:3px;border-radius:99px;background:rgba(255,255,255,.16);margin:20px auto 0;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--warm),var(--warm-soft));border-radius:99px}
+.scr.attente-on .loadbar i{animation:loadfill 3.4s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes loadfill{from{width:4%}to{width:100%}}
+
+/* ---------- Succès & quotidien ---------- */
+.dawn{position:absolute;inset:0;background:linear-gradient(180deg,#2B3064 0%,#7A5A78 42%,#E8A87C 78%,#FFD98E 115%);background-size:100% 160%;animation:dawnShift 12s ease-in-out infinite alternate;z-index:0}
+@keyframes dawnShift{from{background-position:50% 0%}to{background-position:50% 55%}}
+.notif{width:100%;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 18px 36px -20px rgba(20,23,54,.35);text-align:left;margin-top:18px;border:1px solid rgba(20,23,54,.06);animation:notifIn .95s cubic-bezier(.34,1.3,.64,1) .35s both}
+@keyframes notifIn{0%{opacity:0;transform:translateY(-46px) scale(.96)}55%{opacity:1;transform:translateY(5px) scale(1.005)}100%{opacity:1;transform:none}}
+.notif-head{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.08em;font-weight:800;color:var(--muted);text-transform:uppercase}
+.notif-head time{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:600}
+.notif b{display:block;font-size:13.5px;margin-top:8px;color:var(--ink)}
+.notif p{margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);font-weight:600}
+.widget{width:100%;margin-top:12px;background:linear-gradient(135deg,var(--night),var(--night2));border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;text-align:left;color:#F5F3FF}
+.widget b{font-size:13px;display:block}.widget small{color:#B9BDE0;font-weight:600;font-size:11.5px;line-height:1.4;display:block;margin-top:2px}
+.steps{width:100%;margin-top:16px;text-align:left}
+.stepr{display:flex;gap:14px;padding:11px 2px;border-bottom:1px solid rgba(20,23,54,.09)}
+.stepr b{width:20px;flex:0 0 20px;font-size:13px;color:var(--accent)}
+.stepr span{font-size:13px;color:#55506A;font-weight:600}
+
+/* ---------- Toast & plan des écrans ---------- */
+.toast{position:absolute;left:50%;bottom:30px;transform:translate(-50%,16px);background:var(--night);color:#fff;font-size:12.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(10,11,34,.6);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.3,.64,1);z-index:40;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.plan-overlay{position:fixed;inset:0;background:rgba(10,11,30,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.plan-overlay.on{display:flex}
+.plan-panel{background:var(--lab-panel);color:var(--lab-ink);width:min(560px,100%);max-height:82dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:panelUp .5s cubic-bezier(.34,1.25,.64,1) both}
+@keyframes panelUp{from{transform:translateY(46px);opacity:.5}to{transform:none;opacity:1}}
+.plan-panel h2{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.plan-panel p{margin:0 0 14px;font-size:13px;color:var(--lab-muted);font-weight:600}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.plan-grid{grid-template-columns:1fr}}
+.plan-item{display:flex;align-items:center;gap:11px;text-align:left;padding:11px 13px;border:1px solid var(--lab-line);border-radius:14px;min-height:52px;font-weight:700;font-size:13.5px;transition:border-color .25s ease,background .25s ease,transform .3s cubic-bezier(.34,1.5,.64,1)}
+.plan-item:active{transform:scale(.97)}
+.plan-item .n{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800}
+@media (prefers-color-scheme: dark){.plan-item .n{background:#EDEAF8;color:#141736}}
+.plan-item.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.plan-item small{display:block;font-weight:600;font-size:11.5px;color:var(--lab-muted)}
+.plan-close{width:100%;margin-top:14px;min-height:48px;border-radius:999px;background:var(--night);color:#fff;font-weight:800;font-size:14px}
+@media (prefers-color-scheme: dark){.plan-close{background:#EDEAF8;color:#141736}}
+.hint{max-width:1060px;margin:0 auto;padding:0 14px 8px;font-size:12px;color:var(--lab-muted);font-weight:600;text-align:center}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <span class="brand"><span class="bdot"></span>Oniréa · prototype</span>
+  <span class="counter" id="counter"></span>
+  <button class="tbtn" id="btnPrev" type="button">‹ Précédent</button>
+  <button class="tbtn" id="btnNext" type="button">Suivant ›</button>
+  <button class="tbtn" id="btnPlan" type="button">Plan des écrans</button>
+  <button class="tbtn primary" id="btnRestart" type="button">↺ Recommencer</button>
+</header>
+<main class="stage-wrap">
+<div class="phone"><div class="stage fwd" id="stage">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gTrail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F2A950" stop-opacity="0"/><stop offset="100%" stop-color="#FFD98E"/></linearGradient></defs></svg>
+
+<!-- 1 · Arrivée -->
+<section class="scr arrival active" data-id="arrival">
+  <div class="a-sky" aria-hidden="true">
+    <span class="a-star" style="--x:12%;--y:9%;--s:3px;--t:3.2s"></span><span class="a-star" style="--x:26%;--y:20%;--s:2px;--t:4.1s;--d:-1.4s"></span><span class="a-star" style="--x:44%;--y:7%;--s:2.5px;--t:3.7s;--d:-2.2s"></span><span class="a-star" style="--x:58%;--y:16%;--s:2px;--t:2.9s;--d:-.8s"></span><span class="a-star" style="--x:70%;--y:30%;--s:3px;--t:4.4s;--d:-3s"></span><span class="a-star" style="--x:86%;--y:8%;--s:2px;--t:3.5s;--d:-1.9s"></span><span class="a-star" style="--x:8%;--y:32%;--s:2px;--t:4s;--d:-2.6s"></span><span class="a-star" style="--x:34%;--y:38%;--s:2px;--t:3s;--d:-1.1s"></span><span class="a-star" style="--x:90%;--y:38%;--s:2.5px;--t:3.9s;--d:-.5s"></span>
+    <span class="a-moon"></span><span class="a-shoot"></span><span class="a-shoot s2"></span>
+    <span class="a-lueur"><span class="halo"></span><span class="core"></span></span>
+    <span class="a-mist m1"></span><span class="a-mist m2"></span><span class="a-dawn"></span>
+  </div>
+  <div class="island"></div><div class="status"><span>7:12</span><i></i></div>
+  <div class="body" style="padding-top:14px">
+    <p class="kick">Cette nuit · Ton ciel</p>
+    <div class="sky-gap" aria-hidden="true"></div>
+    <h3 class="title">Tu t'es réveillée avec ce rêve en tête. Il y a une raison.</h3>
+    <p class="sub">Raconte-le-moi. Je le lis avec ton ciel.</p>
+    <div class="skycard glass"><span class="dot warm"></span><span><b>Le ciel de cette nuit</b><small>Lune gibbeuse croissante — nuit sensible</small></span></div>
+    <div class="sp"></div>
+    <button class="cta light" data-go="recit">Raconter mon rêve</button>
+    <button class="link" data-go="login">Déjà un compte ? Se connecter</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 2 · Raconter son rêve -->
+<section class="scr" data-id="recit">
+  <div class="island"></div><div class="status"><span>7:13</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="visual"><span>Cette nuit</span><span class="lueur small vlueur"><span class="halo"></span><span class="core"></span></span></div>
+  <div class="sheet"><div class="prog"><i style="width:8%"></i></div>
+    <p class="kick">Ton récit</p>
+    <h3 class="title">Raconte ton rêve, même en vrac.</h3>
+    <div class="field"><textarea id="dreamText" rows="4" aria-label="Ton rêve">Une maison que je ne connais pas, de l'eau qui monte doucement, une porte entrouverte…</textarea></div>
+    <div class="dictbar" id="dictbar"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>J'écoute ton rêve…</span></div>
+    <button class="link" id="dictBtn" style="align-self:flex-start;padding-left:0">Dicter plutôt qu'écrire</button>
+    <div class="sp"></div>
+    <button class="cta" data-go="emotion">Continuer</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 3 · L'émotion au réveil -->
+<section class="scr" data-id="emotion">
+  <div class="island"></div><div class="status"><span>7:14</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="visual peach"><span>Au réveil</span></div>
+  <div class="sheet"><div class="prog"><i style="width:16%"></i></div>
+    <h3 class="title">Comment tu te sens, au réveil ?</h3>
+    <div class="opts peach" data-group>
+      <button class="opt" aria-pressed="false">Bouleversée<span class="ck">✓</span></button>
+      <button class="opt" aria-pressed="true">Un pincement<span class="ck">✓</span></button>
+      <button class="opt" aria-pressed="false">Apaisée<span class="ck">✓</span></button>
+      <button class="opt" aria-pressed="false">Troublée<span class="ck">✓</span></button>
+    </div>
+    <div class="sp"></div>
+    <button class="cta" data-go="domaine">Continuer</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 4 · Le domaine -->
+<section class="scr" data-id="domaine">
+  <div class="island"></div><div class="status"><span>7:14</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="visual"><span>Ton rêve</span><span class="lueur small vlueur"><span class="halo"></span><span class="core"></span></span></div>
+  <div class="sheet"><div class="prog"><i style="width:24%"></i></div>
+    <h3 class="title">Ce rêve parle de quel endroit de ta vie ?</h3>
+    <div class="opts lav" data-group>
+      <button class="opt" aria-pressed="true">L'amour<span class="ck">✓</span></button>
+      <button class="opt" aria-pressed="false">La famille<span class="ck">✓</span></button>
+      <button class="opt" aria-pressed="false">Le travail<span class="ck">✓</span></button>
+      <button class="opt" aria-pressed="false">Moi-même<span class="ck">✓</span></button>
+    </div>
+    <div class="sp"></div>
+    <button class="cta" data-go="preuve">Continuer</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 5 · La preuve -->
+<section class="scr" data-id="preuve">
+  <div class="island"></div><div class="status"><span>7:15</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body">
+    <span class="lueur small"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <p class="kick" style="margin-top:10px">Pourquoi maintenant</p>
+    <div class="stat"><span id="statNum">5</span><small> min</small></div>
+    <div class="statline"></div>
+    <p class="sub" style="max-width:235px">C'est le temps qu'il faut, en moyenne, pour qu'un rêve s'efface après le réveil.</p>
+    <p class="sub" style="max-width:235px">Le raconter tout de suite, c'est le garder. C'est pour ça qu'Oniréa commence par ton récit — jamais par un formulaire.</p>
+    <div class="sp"></div>
+    <button class="cta" data-go="symboles">Je garde mon rêve</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 6 · Premiers symboles -->
+<section class="scr" data-id="symboles">
+  <div class="island"></div><div class="status"><span>7:15</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body">
+    <p class="kick">Première lecture</p>
+    <h3 class="title">Déjà trois symboles.</h3>
+    <div style="width:100%">
+      <div class="card"><span class="dot rose"></span><span><b>La maison</b><small>un lieu qui cherche sa place</small></span></div>
+      <div class="card"><span class="dot lav"></span><span><b>L'eau</b><small>ce qui remonte doucement</small></span></div>
+      <div class="card"><span class="dot sage"></span><span><b>La porte</b><small>ce qui s'ouvre, ou pas encore</small></span></div>
+    </div>
+    <div class="sp"></div>
+    <button class="cta" data-go="prenom">Voir avec mon ciel</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 7 · Le prénom -->
+<section class="scr" data-id="prenom">
+  <div class="island"></div><div class="status"><span>7:16</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="visual"><span>Ton ciel · 1 sur 4</span><span class="lueur small vlueur"><span class="halo"></span><span class="core"></span></span></div>
+  <div class="sheet"><div class="prog"><i style="width:40%"></i></div>
+    <p class="kick">Je compose ton ciel</p>
+    <h3 class="title">Comment je t'appelle ?</h3>
+    <input class="biginput" id="nameInput" type="text" value="Sandrine" autocomplete="off" aria-label="Ton prénom"/>
+    <div class="sp"></div>
+    <button class="cta" data-go="date">Continuer</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 8 · La date -->
+<section class="scr" data-id="date">
+  <div class="island"></div><div class="status"><span>7:16</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="visual"><span>Ton ciel · 2 sur 4</span><span class="lueur small vlueur"><span class="halo"></span><span class="core"></span></span></div>
+  <div class="sheet"><div class="prog"><i style="width:48%"></i></div>
+    <p class="kick">Ton ciel</p>
+    <h3 class="title">Ton jour de naissance</h3>
+    <p class="sub">Il pose ton Soleil et ta Lune.</p>
+    <div class="wheels-wrap"><div class="wheel-band"></div>
+      <div class="wheels">
+        <div class="wheel-col" id="wDay" aria-label="Jour"></div>
+        <div class="wheel-col" id="wMonth" aria-label="Mois"></div>
+        <div class="wheel-col" id="wYear" aria-label="Année"></div>
+      </div>
+    </div>
+    <p class="wheelsum" id="dateSum">14 avril 1984</p>
+    <div class="sp"></div>
+    <button class="cta" data-go="heure">C'est ce jour</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 9 · L'heure -->
+<section class="scr" data-id="heure">
+  <div class="island"></div><div class="status"><span>7:17</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="visual"><span>Ton ciel · 3 sur 4</span><span class="lueur small vlueur"><span class="halo"></span><span class="core"></span></span></div>
+  <div class="sheet"><div class="prog"><i style="width:56%"></i></div>
+    <p class="kick">Ton ciel</p>
+    <h3 class="title">Ton heure de naissance</h3>
+    <p class="sub">Elle révèle ton Ascendant. Une approximation suffit.</p>
+    <div class="wheels-wrap"><div class="wheel-band"></div>
+      <div class="wheels">
+        <div class="wheel-col" id="wHour" aria-label="Heure"></div>
+        <div class="wheel-col" id="wMin" aria-label="Minutes"></div>
+      </div>
+    </div>
+    <p class="wheelsum" id="timeSum">06 h 35</p>
+    <div class="sp"></div>
+    <button class="outline" id="noTimeBtn">Je ne la connais pas</button>
+    <button class="cta" data-go="lieu">Continuer</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 10 · Le lieu -->
+<section class="scr" data-id="lieu">
+  <div class="island"></div><div class="status"><span>7:17</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="visual"><span>Ton ciel · 4 sur 4</span><span class="lueur small vlueur"><span class="halo"></span><span class="core"></span></span></div>
+  <div class="sheet"><div class="prog"><i style="width:64%"></i></div>
+    <p class="kick">Ton ciel</p>
+    <h3 class="title">Où es-tu née ?</h3>
+    <p class="sub">La ville suffit.</p>
+    <input class="biginput sm" id="cityInput" type="text" value="Lyon" autocomplete="off" aria-label="Ville de naissance"/>
+    <button class="card" id="cityCard" type="button"><span class="dot"></span><span><b id="cityName">Lyon</b><small>France</small></span></button>
+    <div class="sp"></div>
+    <button class="cta" data-go="ciel">Composer mon ciel</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 11 · Ton ciel de naissance -->
+<section class="scr bg-night" data-id="ciel">
+  <div class="island"></div><div class="status"><span>7:18</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body fadein">
+    <span class="lueur" role="img" aria-label="Lueur, une lumière chaude"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <h3 class="title">Ton ciel de naissance</h3>
+    <div style="width:100%">
+      <div class="card"><span class="dot warm"></span><span><b>Soleil en Bélier</b><small>ton élan</small></span></div>
+      <div class="card"><span class="dot lav"></span><span><b>Lune en Balance</b><small>ton cœur de nuit</small></span></div>
+      <div class="card"><span class="dot sage"></span><span><b>Ascendant Cancer</b><small>ta sensibilité</small></span></div>
+    </div>
+    <div class="sp"></div>
+    <button class="cta light" data-go="attente">Lire mon rêve avec ce ciel</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 12 · L'attente -->
+<section class="scr bg-night" data-id="attente">
+  <div class="island"></div><div class="status"><span>7:18</span><i></i></div>
+  <div class="body" style="justify-content:center">
+    <span class="lueur big" role="img" aria-label="Lueur, une lumière chaude"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <h3 class="title">Je lis ton rêve avec ton ciel…</h3>
+    <p class="loadline" id="loadLine">Je relis ton récit…</p>
+    <div class="loadbar"><i></i></div>
+    <button class="link" data-go="lecture" style="color:#B9BDE0;margin-top:22px">Passer l'attente</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 13 · L'interprétation -->
+<section class="scr" data-id="lecture">
+  <div class="island"></div><div class="status"><span>7:19</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body" style="align-items:flex-start;text-align:left">
+    <span class="lueur small" style="align-self:center"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <p class="kick" style="margin-top:12px">Lune en Balance · Cette nuit</p>
+    <h3 class="title" style="font-size:21px">Ce que cette nuit te dit</h3>
+    <div class="lecture">
+      <p>Une maison inconnue revient souvent quand quelque chose cherche sa place en toi.</p>
+      <p>L'eau qui monte ne menace pas. Elle signale ce qui demandait, doucement, à être entendu.</p>
+    </div>
+    <div class="card"><span class="dot lav"></span><span style="font-size:12.5px;font-weight:700">Lu avec ta Lune en Balance</span></div>
+    <div class="card"><span class="dot warm"></span><span style="font-size:12.5px;font-weight:700">Sous la Lune de cette nuit</span></div>
+    <div class="sp"></div>
+    <button class="cta" style="align-self:stretch" data-go="engagement">Garder cette lecture</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 14 · L'engagement -->
+<section class="scr bg-night" data-id="engagement">
+  <div class="island"></div><div class="status"><span>7:20</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body fadein">
+    <span class="lueur small" role="img" aria-label="Lueur, une lumière chaude"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <p class="kick">Ton intention</p>
+    <p class="intention">« Je prends deux minutes pour mon rêve, chaque matin. »</p>
+    <p class="sub">Un geste simple, au réveil. Rien de plus, rien à signer.</p>
+    <div class="sp"></div>
+    <button class="commit" id="commitBtn"><span class="ck">✓</span><span class="commit-label">Je m'y engage</span></button>
+    <button class="link" data-go="compte" style="color:#B9BDE0">Pas maintenant</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 15 · Sauvegarder ma lecture -->
+<section class="scr" data-id="compte">
+  <div class="island"></div><div class="status"><span>7:21</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body">
+    <span class="lueur small"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <p class="kick" style="margin-top:10px">Ton compte</p>
+    <h3 class="title">Garde cette lecture.</h3>
+    <p class="sub">Un compte la met à l'abri, avec ton ciel et ton journal.</p>
+    <div style="width:100%;margin-top:26px">
+      <button class="outline" data-go="paywall">Continuer avec Google</button>
+      <button class="outline" id="mailBtn">Recevoir un lien par e-mail</button>
+    </div>
+    <div class="sp"></div>
+    <button class="link" data-go="paywall">Plus tard</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 16 · Le paywall -->
+<section class="scr" data-id="paywall">
+  <div class="island"></div><div class="status"><span>7:22</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body" style="padding-top:14px">
+    <p class="kick">Oniréa Premium</p>
+    <h3 class="title" style="font-size:20px">Chaque matin, ton rêve lu avec ton ciel.</h3>
+    <span class="badge">Essai gratuit · 7 jours</span>
+    <div class="plans" data-group>
+      <button class="plan" aria-pressed="true"><span class="tag">Le plus choisi</span><span class="ck">✓</span><span><b>Annuel</b><small>59,99 € par an</small></span><span class="pr"><b>5,00 €</b><small>/ mois</small></span></button>
+      <button class="plan" aria-pressed="false"><span class="ck">✓</span><span><b>Mensuel</b><small>sans engagement</small></span><span class="pr"><b>9,99 €</b><small>/ mois</small></span></button>
+      <button class="plan" aria-pressed="false"><span class="ck">✓</span><span><b>Trimestriel</b><small>24,99 € par trimestre</small></span><span class="pr"><b>8,33 €</b><small>/ mois</small></span></button>
+    </div>
+    <p class="fineprint">Aucun paiement aujourd'hui. On te prévient au jour 5 ; sans frais si tu arrêtes avant le jour 7. Résiliable en trois clics.</p>
+    <div class="sp"></div>
+    <button class="cta" data-go="bienvenue">Commencer l'essai gratuit</button>
+    <button class="link" data-go="bienvenue">Non merci</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 17 · Bienvenue -->
+<section class="scr" data-id="bienvenue">
+  <div class="dawn"></div>
+  <div class="island"></div><div class="status" style="color:#F5F3FF"><span>7:23</span><i></i></div>
+  <div class="body fadein">
+    <span class="lueur" role="img" aria-label="Lueur, une lumière chaude"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <h3 class="title" id="greetTitle" style="color:#FFF9EC">Bonjour, Sandrine.</h3>
+    <p class="sub" style="color:rgba(255,246,232,.85)">Ton essai commence. Ta première page est déjà écrite.</p>
+    <div class="card" style="margin-top:20px"><span style="font-size:13.5px;font-weight:700">Cette nuit — la maison, l'eau, la porte</span><small style="margin-left:auto">7 h 12</small></div>
+    <div class="sp"></div>
+    <button class="cta" data-go="quotidien">Voir mon journal</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- 18 · Au quotidien -->
+<section class="scr" data-id="quotidien">
+  <div class="island"></div><div class="status"><span>7:24</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body" style="align-items:flex-start;text-align:left;padding-top:56px">
+    <h3 class="title" style="font-size:20.5px">Voilà ton message de demain matin.</h3>
+    <div class="notif">
+      <div class="notif-head"><span class="lueur small" style="width:20px;height:20px"><span class="halo"></span><span class="core"></span></span>Oniréa<time>à l'instant</time></div>
+      <b>Ce matin, ton ciel a quelque chose à te dire.</b>
+      <p>Ta Lune en Balance colore ta journée — ouvre pour lire ta lecture.</p>
+    </div>
+    <div class="widget"><span class="lueur small"><span class="halo"></span><span class="core"></span></span><span><b>Ton ciel du matin</b><small>Lune en Balance · Ta lecture est prête</small></span></div>
+    <div class="steps">
+      <div class="stepr"><b>1</b><span>Touche Partager</span></div>
+      <div class="stepr"><b>2</b><span>Sur l'écran d'accueil</span></div>
+      <div class="stepr"><b>3</b><span>Ajouter — le widget suit la notification</span></div>
+    </div>
+    <div class="sp"></div>
+    <button class="cta" id="endRestart" style="align-self:stretch">Recommencer le parcours</button>
+  </div><div class="homebar"></div>
+</section>
+
+<!-- Hors parcours · Se connecter -->
+<section class="scr" data-id="login">
+  <div class="island"></div><div class="status"><span>7:12</span><i></i></div>
+  <button class="backbtn" data-back aria-label="Retour">‹</button>
+  <div class="body">
+    <span class="lueur small"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
+    <p class="kick" style="margin-top:10px">Bon retour</p>
+    <h3 class="title">Te revoilà.</h3>
+    <p class="sub">Retrouve ton journal et tes lectures.</p>
+    <div style="width:100%;margin-top:30px">
+      <button class="outline" id="loginGoogle">Continuer avec Google</button>
+      <button class="outline" id="loginMail">Recevoir un lien par e-mail</button>
+    </div>
+    <p class="sub" style="font-size:12px">Sans mot de passe. En dix secondes.</p>
+    <div class="sp"></div>
+    <button class="link" data-go="arrival">Je découvre Oniréa</button>
+  </div><div class="homebar"></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+</div></div>
+</main>
+<p class="hint">Teste le parcours avec les boutons dans les écrans, comme dans l'app — ou navigue avec Précédent / Suivant et le plan des écrans.</p>
+
+<div class="plan-overlay" id="planOverlay">
+  <div class="plan-panel">
+    <h2>Plan des écrans</h2>
+    <p>Touche un écran pour y aller directement.</p>
+    <div class="plan-grid" id="planGrid"></div>
+    <button class="plan-close" id="planClose" type="button">Fermer</button>
+  </div>
+</div>
+<script>
+var FLOW=['arrival','recit','emotion','domaine','preuve','symboles','prenom','date','heure','lieu','ciel','attente','lecture','engagement','compte','paywall','bienvenue','quotidien'];
+var NAMES={arrival:'Arrivée',recit:'Raconter son rêve',emotion:"L'émotion au réveil",domaine:'Le domaine',preuve:'La preuve',symboles:'Premiers symboles',prenom:'Le prénom',date:'La date',heure:"L'heure",lieu:'Le lieu',ciel:'Ton ciel de naissance',attente:"L'attente",lecture:"L'interprétation",engagement:"L'engagement",compte:'Sauvegarder ma lecture',paywall:'Le paywall',bienvenue:'Bienvenue',quotidien:'Au quotidien',login:'Se connecter'};
+var stage=document.getElementById('stage');
+var counter=document.getElementById('counter');
+var btnPrev=document.getElementById('btnPrev'),btnNext=document.getElementById('btnNext');
+var current='arrival',attenteTimers=[],statTimer=null,toastTimer=null,wheelsDone=false;
+
+function splitWords(el){
+  if(!el||el.dataset.split)return;
+  el.dataset.split='1';
+  var words=el.textContent.trim().split(/\s+/);
+  el.textContent='';
+  words.forEach(function(w,i){var s=document.createElement('span');s.className='w';s.style.setProperty('--i',i);s.textContent=w;el.appendChild(s);el.appendChild(document.createTextNode(' '));});
+}
+document.querySelectorAll('.title').forEach(splitWords);
+
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('on');},2400);
+}
+function clearAttente(){attenteTimers.forEach(clearTimeout);attenteTimers=[];var s=document.querySelector('[data-id="attente"]');if(s)s.classList.remove('attente-on');}
+
+function show(id,dir){
+  if(!document.querySelector('[data-id="'+id+'"]'))return;
+  clearAttente();
+  if(statTimer){cancelAnimationFrame(statTimer);statTimer=null;}
+  var prev=document.querySelector('.scr.active');
+  if(prev)prev.classList.remove('active');
+  var scr=document.querySelector('[data-id="'+id+'"]');
+  stage.classList.remove('fwd','back');void stage.offsetWidth;
+  stage.classList.add(dir==='back'?'back':'fwd');
+  scr.classList.add('active');
+  scr.scrollTop=0;
+  current=id;
+  var idx=FLOW.indexOf(id);
+  if(idx>=0){counter.innerHTML='Écran <b>'+(idx+1)+' / '+FLOW.length+'</b> · '+NAMES[id];}
+  else{counter.innerHTML='<b>Hors parcours</b> · '+NAMES[id];}
+  btnPrev.disabled=(id==='arrival');
+  btnNext.disabled=(id==='quotidien');
+  if(id==='attente')startAttente();
+  if(id==='preuve')countUp();
+  if(id==='bienvenue')setGreeting();
+  if(id==='date'||id==='heure'){wheelsDone=true;setTimeout(initWheelPositions,60);}
+}
+function goNext(){
+  if(current==='login'){show('arrival','back');return;}
+  var i=FLOW.indexOf(current);
+  if(i>=0&&i<FLOW.length-1)show(FLOW[i+1],'fwd');
+}
+function goPrev(){
+  if(current==='login'){show('arrival','back');return;}
+  var i=FLOW.indexOf(current);
+  if(i>0)show(FLOW[i-1],'back');
+}
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g){show(g.getAttribute('data-go'),'fwd');return;}
+  var b=e.target.closest('[data-back]');
+  if(b){goPrev();}
+});
+btnNext.addEventListener('click',goNext);
+btnPrev.addEventListener('click',goPrev);
+document.getElementById('btnRestart').addEventListener('click',function(){show('arrival','back');toast('Parcours relancé depuis le début');});
+document.getElementById('endRestart').addEventListener('click',function(){show('arrival','back');});
+document.addEventListener('keydown',function(e){
+  var tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea')return;
+  if(e.key==='ArrowRight')goNext();
+  if(e.key==='ArrowLeft')goPrev();
+});
+
+/* Groupes d'options / plans : sélection unique */
+document.querySelectorAll('[data-group]').forEach(function(g){
+  g.addEventListener('click',function(e){
+    var c=e.target.closest('.opt,.plan');
+    if(!c||!g.contains(c))return;
+    g.querySelectorAll('.opt,.plan').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    c.setAttribute('aria-pressed','true');
+  });
+});
+
+/* Engagement : posé -> on avance */
+var cb=document.getElementById('commitBtn');
+cb.addEventListener('click',function(){
+  var done=cb.classList.toggle('done');
+  cb.querySelector('.commit-label').textContent=done?'Intention posée':'Je m\u2019y engage';
+  if(done)setTimeout(function(){if(current==='engagement')show('compte','fwd');},800);
+});
+
+/* Compte & connexion : états simulés du prototype */
+document.getElementById('mailBtn').addEventListener('click',function(){
+  this.textContent='Lien envoyé — vérifie ta boîte mail';this.classList.add('ok');
+  var b=this;setTimeout(function(){show('paywall','fwd');},900);
+});
+document.getElementById('loginGoogle').addEventListener('click',function(){
+  this.textContent='Connexion…';var b=this;
+  setTimeout(function(){b.textContent='Continuer avec Google';toast('Connexion simulée — bon retour');show('quotidien','fwd');},700);
+});
+document.getElementById('loginMail').addEventListener('click',function(){
+  this.textContent='Lien envoyé — vérifie ta boîte mail';this.classList.add('ok');
+});
+
+/* Dictée simulée */
+var dictBtn=document.getElementById('dictBtn'),dictBar=document.getElementById('dictbar'),dreamText=document.getElementById('dreamText'),dictBusy=false;
+dictBtn.addEventListener('click',function(){
+  if(dictBusy)return;dictBusy=true;
+  dictBar.classList.add('on');dictBtn.textContent='Écoute en cours…';
+  setTimeout(function(){
+    dictBar.classList.remove('on');dictBtn.textContent='Dicter plutôt qu\u2019écrire';dictBusy=false;
+    var add=' Et au loin, une voix que je connais.';
+    if(dreamText.value.indexOf('une voix que je connais')===-1)dreamText.value+=add;
+    toast('Phrase ajoutée à ton récit');
+  },2600);
+});
+
+/* Prénom -> accueil personnalisé ; ville -> carte */
+function setGreeting(){
+  var n=(document.getElementById('nameInput').value||'').trim()||'Sandrine';
+  var g=document.getElementById('greetTitle');
+  g.removeAttribute('data-split');g.textContent='Bonjour, '+n+'.';splitWords(g);
+}
+var cityInput=document.getElementById('cityInput');
+cityInput.addEventListener('input',function(){
+  document.getElementById('cityName').textContent=cityInput.value.trim()||'—';
+});
+document.getElementById('cityCard').addEventListener('click',function(){cityInput.focus();});
+document.getElementById('noTimeBtn').addEventListener('click',function(){show('lieu','fwd');});
+
+/* Preuve : le chiffre compte */
+function countUp(){
+  var el=document.getElementById('statNum'),t0=null;
+  function step(ts){
+    if(current!=='preuve')return;
+    if(!t0)t0=ts;
+    var p=Math.min((ts-t0)/900,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*5);
+    if(p<1)statTimer=requestAnimationFrame(step);
+  }
+  statTimer=requestAnimationFrame(step);
+}
+
+/* Attente : lignes qui défilent puis lecture */
+function startAttente(){
+  var scr=document.querySelector('[data-id="attente"]');
+  scr.classList.remove('attente-on');void scr.offsetWidth;scr.classList.add('attente-on');
+  var line=document.getElementById('loadLine');
+  var lines=['Je relis ton récit…','Je croise tes symboles…','Je regarde ta Lune…'];
+  line.style.opacity=1;line.textContent=lines[0];
+  lines.forEach(function(txt,i){
+    if(i===0)return;
+    attenteTimers.push(setTimeout(function(){
+      line.style.opacity=0;
+      setTimeout(function(){line.textContent=txt;line.style.opacity=1;},260);
+    },i*1150));
+  });
+  attenteTimers.push(setTimeout(function(){if(current==='attente')show('lecture','fwd');},3600));
+}
+
+/* Roues jour/mois/année et heure/minutes */
+var MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function fillWheel(id,values,defIdx){
+  var col=document.getElementById(id);
+  values.forEach(function(v){
+    var b=document.createElement('button');b.type='button';b.textContent=v;b.dataset.v=v;col.appendChild(b);
+  });
+  col.dataset.def=defIdx;
+  col.addEventListener('scroll',function(){col.dataset.touched='1';requestAnimationFrame(function(){markWheel(col);updateSums();});});
+  col.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var idx=Array.prototype.indexOf.call(col.children,b);
+    col.scrollTo({top:idx*36,behavior:'smooth'});
+  });
+}
+function markWheel(col){
+  var idx=Math.round(col.scrollTop/36);
+  idx=Math.max(0,Math.min(idx,col.children.length-1));
+  for(var i=0;i<col.children.length;i++)col.children[i].classList.toggle('sel',i===idx);
+  col.dataset.idx=idx;
+}
+function wheelVal(id){
+  var col=document.getElementById(id);
+  var idx=parseInt(col.dataset.idx||col.dataset.def||'0',10);
+  return col.children[idx]?col.children[idx].dataset.v:'';
+}
+function updateSums(){
+  var d=document.getElementById('dateSum');
+  if(d)d.textContent=wheelVal('wDay')+' '+wheelVal('wMonth')+' '+wheelVal('wYear');
+  var t=document.getElementById('timeSum');
+  if(t)t.textContent=wheelVal('wHour')+' h '+wheelVal('wMin');
+}
+function initWheelPositions(){
+  ['wDay','wMonth','wYear','wHour','wMin'].forEach(function(id){
+    var col=document.getElementById(id);
+    var idx=col.dataset.touched?parseInt(col.dataset.idx||col.dataset.def,10):parseInt(col.dataset.def,10);
+    col.scrollTop=idx*36;
+    markWheel(col);
+  });
+  updateSums();
+}
+(function buildWheels(){
+  var days=[],i;for(i=1;i<=31;i++)days.push(String(i));
+  var years=[];for(i=1940;i<=2010;i++)years.push(String(i));
+  var hours=[];for(i=0;i<24;i++)hours.push((i<10?'0':'')+i);
+  var mins=[];for(i=0;i<60;i+=5)mins.push((i<10?'0':'')+i);
+  fillWheel('wDay',days,13);
+  fillWheel('wMonth',MONTHS,3);
+  fillWheel('wYear',years,44);
+  fillWheel('wHour',hours,6);
+  fillWheel('wMin',mins,7);
+})();
+
+/* Plan des écrans */
+var overlay=document.getElementById('planOverlay'),grid=document.getElementById('planGrid');
+function buildPlan(){
+  grid.innerHTML='';
+  FLOW.forEach(function(id,i){
+    var b=document.createElement('button');b.type='button';b.className='plan-item'+(id===current?' cur':'');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+NAMES[id]+'<small>Écran '+(i+1)+' sur '+FLOW.length+'</small></span>';
+    b.addEventListener('click',function(){overlay.classList.remove('on');show(id,id===current?'fwd':(FLOW.indexOf(id)>FLOW.indexOf(current)?'fwd':'back'));});
+    grid.appendChild(b);
+  });
+  var lb=document.createElement('button');lb.type='button';lb.className='plan-item'+(current==='login'?' cur':'');
+  lb.innerHTML='<span class="n">↩</span><span>Se connecter<small>Hors parcours · entrée retour</small></span>';
+  lb.addEventListener('click',function(){overlay.classList.remove('on');show('login','fwd');});
+  grid.appendChild(lb);
+}
+document.getElementById('btnPlan').addEventListener('click',function(){buildPlan();overlay.classList.add('on');});
+document.getElementById('planClose').addEventListener('click',function(){overlay.classList.remove('on');});
+overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.classList.remove('on');});
+
+/* État initial */
+counter.innerHTML='Écran <b>1 / '+FLOW.length+'</b> · '+NAMES.arrival;
+btnPrev.disabled=true;
+setTimeout(initWheelPositions,80);
+</script>
+</body>
+</html>
