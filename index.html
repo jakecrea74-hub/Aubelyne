@@ -561,6 +561,20 @@ body.client .phone{max-width:510px}
 .stage .lecture details summary{cursor:pointer}
 .stage .lecture details[open] summary{margin-bottom:14px}
 .stage .lecture blockquote{margin-top:12px}
+body.client #inside{padding:0;overflow:hidden}
+#tell.again #sampleDream{display:none}
+#tell.again .paperTell{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+#stage[data-look=rose]{--ink:#672f43;--night:#672f43;--cream:#fff5ee}
+#stage[data-look=lilas]{--ink:#502e50;--night:#502e50;--cream:#fff7f2}
+#stage[data-look=rose] .scr:not(.app):not(.arrival):not(#tell):not([data-id=bienvenue]){background:linear-gradient(148deg,#fff1d9,#ffd9d1 48%,#fff5ee)}
+#stage[data-look=lilas] .scr:not(.app):not(.arrival):not(#tell):not([data-id=bienvenue]){background:linear-gradient(150deg,#ead8ef,#ffead6 67%,#fff7ed)}
+#stage[data-look] .scr:not(.app) .title,#stage[data-look] .intention{font-family:Fraunces,Georgia,serif}
+#stage[data-look=rose] .scr:not(.app) .title{font-family:"DM Sans",sans-serif;font-weight:500}
+#stage[data-look=lilas] .scr:not(.app) .title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+#stage[data-look=lilas] .visual{background-image:linear-gradient(#d7b6efa8,#fde2c75c,#593351ba),var(--photo)}
+#stage[data-look=rose] .visual{background-image:linear-gradient(#ffdbe4ad,#ffd5c571,#873a4c99),var(--photo)}
+#stage[data-look=lilas] .sheet{background:#fffbfff7}
+#stage[data-look=rose] .sheet{background:#fff7f4f7}
 </style>
 </head>
 <body class="client"><script>if(new URLSearchParams(location.search).has("dev")){document.body.classList.remove("client")}</script>
@@ -896,98 +910,79 @@ body.client .phone{max-width:510px}
 </section>
 
 
-<!-- ===== Intérieur de l'app ===== -->
-<section class="scr app" data-id="app-home">
-  <div class="app-hero">
-    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"/>
-    <div class="veil"></div>
-    <span class="lueur"><span class="halo"></span><span class="core"></span></span>
-  </div>
-  <div class="app-sheet">
-    <p class="app-kick">Ton matin</p>
-    <h3 class="app-h" id="appGreet">Bonjour, Sandrine.</h3>
-    <p class="app-sub">La nuit t'a laissé quelque chose. On le lit ensemble, avant qu'il s'efface.</p>
-    <div class="phrase"><p></p></div>
-    <button class="cta-sun" data-go="app-recit">Raconter mon rêve</button>
-    <div class="latest"></div>
-  </div>
-</section>
-
-<section class="scr app" data-id="app-recit">
-  <div class="app-pad">
-    <p class="app-kick">Ce matin · Nouveau rêve</p>
-    <h3 class="app-h">Raconte-moi ta nuit.</h3>
-    <p class="app-sub">Comme ça vient, sans ordre. Les détails comptent plus que la logique.</p>
-    <div style="margin-top:16px"><textarea id="appDreamText" placeholder="Cette nuit, j'ai rêvé que…"></textarea></div>
-    <p class="app-sub">Tu peux aussi utiliser le micro de ton clavier.</p>
-    <p class="app-kick" style="margin-top:20px">Comment tu te sens, là, maintenant ?</p>
-    <div class="chips" data-group>
-      <button class="chip" aria-pressed="false">Bouleversée</button>
-      <button class="chip" aria-pressed="false">Un pincement</button>
-      <button class="chip" aria-pressed="false">Apaisée</button>
-      <button class="chip" aria-pressed="false">Troublée</button>
-    </div>
-    <button class="cta-sun" id="readNew">Lire mon rêve</button>
-    <p class="app-sub" style="text-align:center;margin-top:12px;font-size:12.5px">Ton récit reste disponible pendant cette visite.</p>
-  </div>
-</section>
-
-<section class="scr app" data-id="app-journal">
-  <div class="app-pad">
-    <p class="app-kick">Ton histoire</p>
-    <h3 class="app-h">Journal</h3>
-    <p class="app-sub">Journal de cette visite · Les récits s’effacent au rechargement.</p>
-    <div id="entries"></div>
-  </div>
-</section>
-
-<section class="scr app" data-id="app-lecture">
-  <div class="app-pad">
-    <p class="app-kick">Cette nuit · Ta lecture</p>
-    <h3 class="app-h"></h3>
-    <div class="letter"></div>
-    <button class="ghostbtn" data-go="app-journal">Retour au journal</button>
-  </div>
-</section>
-
-<section class="scr app" data-id="app-ciel">
-  <div class="app-pad">
-    <p class="app-kick">Ton profil astrologique · Exemple</p>
-    <h3 class="app-h">Le ciel qui te lit</h3>
-    <p class="app-sub">Composé à ta naissance — il colore chacune de tes lectures.</p>
-    <div class="placecard">
-      <div class="place"><div class="pl-k">Soleil</div><div class="pl-v">Bélier</div><div class="pl-s">ton élan</div></div>
-      <div class="place"><div class="pl-k">Lune</div><div class="pl-v">Balance</div><div class="pl-s">tes nuits</div></div>
-      <div class="place"><div class="pl-k">Ascendant</div><div class="pl-v">Cancer</div><div class="pl-s">ton seuil</div></div>
-    </div>
-    <p class="app-kick" style="margin-top:22px">Cette semaine dans ton ciel</p>
-    <div class="rowcard"><span><b>Lune en Cancer — cette nuit</b><small>Les rêves de maison et de famille remontent.</small></span><span class="chev">›</span></div>
-    <div class="rowcard"><span><b>Vénus entre en Poissons — jeudi</b><small>Les personnes du passé reviennent souvent en rêve.</small></span><span class="chev">›</span></div>
-    <div class="rowcard"><span><b>Pleine lune — dimanche</b><small>Rêves plus vifs, réveils plus nets : raconte tout.</small></span><span class="chev">›</span></div>
-    <div class="memory"><b>Le lien avec tes rêves :</b> tes nuits d'eau reviennent presque toujours quand la Lune traverse un signe d'eau. La prochaine fenêtre : jeudi.</div>
-  </div>
-</section>
-
-<section class="scr app" data-id="app-moi">
-  <div class="app-pad">
-    <p class="app-kick">Ton espace</p>
-    <h3 class="app-h" id="appMoiName">Sandrine</h3>
-    <p class="app-sub">Profil d’exemple · 14 avril 1984 · Soleil Bélier, Lune Balance, Ascendant Cancer</p>
-    <p class="app-kick" style="margin-top:22px">Ton rituel</p>
-    <div class="rowcard"><span><b>Heure de réveil</b><small>Ta lecture t'attend à cette heure-là.</small></span><span class="chev">7 h 00 ›</span></div>
-    <div class="rowcard"><span><b>Message du matin</b><small>Une phrase de Lueur, chaque matin.</small></span><span class="chev">Activé ›</span></div>
-    <div class="rowcard"><span><b>Télécharger l'application</b><small>Icône sur ton écran d'accueil, widget du matin.</small></span><span class="chev">›</span></div>
-    <div class="subcard">
-      <b>Aubelyne Premium</b>
-      <p>Essai gratuit jusqu'au 29 décembre. Ensuite :</p>
-      <div class="price">9,99 €<span style="font-size:14px;font-weight:700;color:#C9CDEA"> / mois</span></div>
-      <p>Renouvellement automatique, même prix, sans surprise. Tu peux résilier à tout moment — en trois clics, juste en dessous.</p>
-    </div>
-    <button class="ghostbtn" id="cancelBtn" type="button">Résilier en 3 clics</button>
-    <p class="app-sub" style="text-align:center;margin-top:14px;font-size:12.5px">Aucun prélèvement caché. Jamais.</p>
-  </div>
-</section>
-
+<div class="scr app" id="inside" data-id="app-home"></div>
+<template id="interior"><style>*{box-sizing:border-box}body{margin:0;background:#e6d8cc;color:#40291f;font:16px 'DM Sans',sans-serif;display:grid;place-items:center;height:100dvh}main{width:min(100%,460px);height:min(100dvh,930px);position:relative;overflow:hidden;background:#ffecd6;isolation:isolate}button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;transition:scale .2s}button:active{scale:.95}#land,#wash,section{position:absolute;inset:0}#land{background:var(--photo) 24% center/cover;filter:sepia(.4) saturate(.8);animation:drift 20s infinite alternate ease-in-out}#wash{background:linear-gradient(#fff5eaff,#ffe0c19e 37%,#ffc89247 53%,#44200a35 72%,#682d13a1);transition:background-color .85s}main:not(.home) #wash{background-color:#fff1dfcf;backdrop-filter:blur(19px)}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between}header{position:absolute;inset:3% 6% auto;z-index:5;font:13px 'DM Sans',sans-serif;letter-spacing:4px}svg{width:23px;height:23px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.glass,nav,.pill{background:#fffbf52e;backdrop-filter:blur(14px);border:1px solid #ffffff94;box-shadow:inset 1px 2px 3px #fff8,0 6px 20px #6835140c;border-radius:60px}.round{width:44px;height:44px;padding:0}.pill{padding:12px 19px;font-size:15px;background:#fffbf57a}section{display:none;padding:0 6%;overflow:auto;scrollbar-width:none;padding-bottom:130px}section.active{display:block;animation:open .6s both}section.active>div:not(.sheet){animation:rise .74s both cubic-bezier(.17,.8,.25,1)}h1,h2,p{margin:0}h1{font:normal clamp(37px,5.5vh,48px)/1.02 d;letter-spacing:-2.3px;margin:12px 0 18px}i{font:normal 1.15em/.98 'Cormorant Garamond',serif}h2{font:normal 27px/1.1 d;letter-spacing:-1px;margin:10px 0 14px}small{font-size:11px;letter-spacing:1.9px;text-transform:uppercase}p{line-height:1.48;margin-bottom:15px}.top{margin-top:14vh}.hero{position:absolute;top:15%;left:7%}.hero h1{font-size:clamp(39px,5.6vh,52px)}.sheet{position:absolute;inset:auto 0 0;background:linear-gradient(150deg,#fffaf3,#fff3e6ee);padding:22px 6% 106px;border-radius:38px 38px 0 0;backdrop-filter:blur(18px);animation:sheet .8s cubic-bezier(.22,1.14,.36,1) both}.sheet:before{content:'';display:block;margin:-9px auto 15px;width:38px;height:4px;background:#deccba;border-radius:4px}.cta{display:flex;align-items:center;justify-content:center;gap:12px;background:#41291f;color:#fff9ed;width:100%;border-radius:50px;height:56px;font-size:17px;box-shadow:0 7px 18px #52270e21}.cta svg:last-child{margin-left:10px}.light{background:#ffdb91;color:#41291f}.lower{margin-top:14px;font-size:14px}.lower button{padding:6px 0}
+nav{position:absolute;bottom:14px;left:4%;width:92%;background:#fffcf3dc;padding:8px 4px;z-index:7;transition:transform .5s}nav button{width:20%;font-size:11px;padding:3px 0;border-radius:35px}nav button svg{display:block;margin:0 auto 4px}nav .on{background:#f6e5cb}.voice nav,.words nav,.write nav{transform:translateY(145%)}#orb,.drop{position:absolute;border-radius:50%;pointer-events:none;aspect-ratio:1}#orb{width:116px;left:50%;top:46%;translate:-50% -50%;transition:all .9s cubic-bezier(.23,.94,.25,1.08);z-index:4}#orb b,.drop{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(ellipse 20% 11% at 29% 14%,#fff,#fff0),radial-gradient(circle at 54% 57%,#fffff8 3%,#fff9c9 20%,#ffc462ab 45%,#ff976661 57%,#fff5 65%,#fff9 71%);box-shadow:inset 3px 4px 5px #fffd,inset -4px -6px 9px #fff9,inset -7px -9px 16px #ffa04777,0 0 38px #ffce75bd;animation:breathe 5s infinite ease-in-out}#orb:before,#orb:after{content:'';position:absolute;inset:-14%;border:1px solid #fff9;border-radius:50%;animation:pulse 4s infinite}#orb:after{animation-delay:-2s}.drop{height:auto;background:radial-gradient(ellipse 28% 14% at 29% 15%,#fffe,#fff0),radial-gradient(circle at 50% 40%,#fff1 44%,#fff7 70%);animation:float 7s infinite alternate ease-in-out;box-shadow:inset 1px 2px 3px #fffe,inset -2px -3px 5px #fffd,0 5px 14px #8f502117}.voice #orb,.words #orb{width:166px;top:43%}.voice #orb b{animation-duration:1.6s}.thread #orb,.read #orb,.journal #orb,.me #orb,.write #orb{width:30px;left:50%;top:5.7%}.sky #orb{top:38%;width:94px}.center{text-align:center}.foot{position:absolute;bottom:6%;left:7%;right:7%}.wave{display:flex;justify-content:center;gap:4px;align-items:center;height:55px;margin-bottom:22px}.wave b{background:#9e592d;width:3px;border-radius:5px;height:10px;animation:sound .65s infinite alternate}.tag{position:absolute;animation:float 4s infinite alternate}.paper{background:#fffbf4;border-radius:32px;padding:24px;margin:18px 0}.photo{background:none center 61%/cover;height:21vh;border-radius:28px}.quote{font:28px/1.12 'Cormorant Garamond',serif}.line{border-left:1px solid #c49452;padding-left:22px;margin:22px 7px}.line small:before{content:'';display:inline-block;width:11px;height:11px;background:#e7ad55;border:3px solid #fff5df;border-radius:100%;margin-left:-31px;margin-right:14px}.line p{margin:7px 0 20px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal>*{padding:10px 0;font-size:14px;border-radius:40px}.cal .has{background:#fffbefb8}.cal .sel{background:#55392a;color:white}.ring{position:absolute;top:38%;left:50%;width:min(61vw,28vh);aspect-ratio:1;translate:-50% -50%;border:1px solid #a4775088;border-radius:100%;animation:turn 40s linear infinite}.ring:before{content:'';position:absolute;inset:14%;border:1px dashed #ac7e54;border-radius:100%}.ring:after{content:'';position:absolute;left:46%;top:-4%;width:8%;height:8%;background:#fff8df;border-radius:100%;box-shadow:inset 4px -3px #ce9251}.sky .paper{margin-top:36vh}textarea{width:100%;height:30vh;border:0;border-radius:24px;padding:20px;margin:16px 0;background:#fff9ef;font:18px 'DM Sans',sans-serif;color:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}@keyframes sheet{from{transform:translateY(100%)}}@keyframes open{from{opacity:0}}@keyframes float{to{transform:translate(6px,-16px) rotate(3deg)}}@keyframes pulse{from{scale:.83}to{scale:1.35;opacity:0}}@keyframes breathe{50%{scale:1.085;filter:brightness(1.09)}}@keyframes drift{to{transform:scale(1.09)}}@keyframes sound{to{height:44px}}@keyframes turn{to{rotate:360deg}}
+@media(max-height:700px){.hero,.top{top:12%}.hero h1,h1{font-size:34px}.home #orb{width:82px;top:42%}.sheet{padding-bottom:95px}.sky .paper{margin-top:33vh}.foot{bottom:3%}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+.thread #orb{top:5.7%}.sky .top{margin-top:11vh}.sky .paper{margin-top:39vh}main:not(.home) #wash{background-image:linear-gradient(#fff7eecc,#ffdcab80,#ffe4c69c)}section:not(#home){mask-image:linear-gradient(transparent 8%,black 13%)}.voice .foot,.words .foot{bottom:4%}@media(max-height:710px){.voice #orb,.words #orb{width:114px;top:39%}.voice .quote{font-size:23px}.wave{margin-bottom:8px}.hero h1{margin:5px 0}.sky .ring{width:23vh}.sheet h2{font-size:23px}.sky .paper{margin-top:35vh}}@media(max-width:365px){.lower{font-size:12px}.hero h1{font-size:34px}.thread #orb,.read #orb,.journal #orb,.me #orb,.write #orb{left:58%}}.words #orb{z-index:0}.tag{background:#fffbf5b5}.sheet{z-index:1}@media(max-height:710px){.tag{font-size:13px;padding:8px 13px}.words #orb{top:42%}} :host{display:block;width:100%;height:100%;font:16px 'DM Sans',sans-serif}
+main{width:100%;height:100%;max-width:none;color:var(--ink2);--ink2:#42291e;--milk:#fff9ee;--rose:#ffdab0;--accent2:#fbc773;--heading:'DM Sans',sans-serif;--italic:'Cormorant Garamond',Georgia,serif}
+main[data-palette=rose]{--ink2:#672d43;--milk:#fff7f2;--rose:#ffc7bb;--accent2:#ffa99b;--italic:Fraunces,Georgia,serif}
+main[data-palette=lilas]{--ink2:#502e50;--milk:#fff8f1;--rose:#e7d2ef;--accent2:#e8afd1;--heading:'Cormorant Garamond',Georgia,serif;--italic:'Cormorant Garamond',Georgia,serif}
+#land{background-image:var(--photo);background-position:49% 45%}
+main[data-palette=rose] #wash{background-image:linear-gradient(#fff5ee,#ffd8d2ba 38%,#e6847c44 62%,#8d394077)}
+main[data-palette=lilas] #wash{background-image:linear-gradient(#fff4f1,#e8d1efa8 40%,#ebbfda68 65%,#59285b88)}
+main:not(.home) #wash{background-color:color-mix(in srgb,var(--rose) 62%,transparent)}
+main[data-palette=lilas] #orb b,main[data-palette=rose] #orb b{background:radial-gradient(ellipse at 30% 10%,#fffc,transparent 27%),radial-gradient(circle,#fffbe9 12%,#ffe4b2 30%,var(--accent2) 53%,#fff8 68%);box-shadow:inset 2px 3px 6px white,0 0 42px var(--accent2)}
+.arc{position:absolute;top:46%;left:50%;width:66%;height:13%;border:1px solid #fff9;border-radius:100%;translate:-50% -50%;rotate:-18deg;pointer-events:none;animation:rocker 10s ease-in-out infinite alternate}
+.arc:after{content:'';position:absolute;right:9%;top:14%;width:13px;height:13px;border-radius:50%;box-shadow:-4px 3px 0 1px #fff9da}
+@keyframes rocker{to{rotate:12deg}}
+h1,h2{font-family:var(--heading)}
+i{font-family:var(--italic);font-style:italic}
+h1{font-size:clamp(35px,5.3dvh,48px);overflow-wrap:anywhere}
+.hero{top:14%;width:88%}
+.hero h1{font-size:clamp(35px,5.4dvh,49px)}
+.hero h1 i{font-size:1.04em}
+.hero p{margin:0}
+.sheet{background:linear-gradient(150deg,var(--milk),#fff5edeb);padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+.cta,.cal .sel,.pill[aria-pressed=true]{background:var(--ink2);color:white}
+nav{bottom:calc(12px + env(safe-area-inset-bottom));background:#fffaf0e8}
+nav .on{background:var(--rose)}
+#nvoice{background:radial-gradient(#fff8dc,var(--accent2));box-shadow:0 0 12px var(--accent2)}
+.top{margin-top:13dvh}
+#sky .top{margin-top:10dvh}
+#sky .paper{margin-top:36dvh}
+#sky .pill{padding:10px 12px;font-size:14px}
+#sky h2{margin-top:18px}
+.paper{background:var(--milk);color:var(--ink2);overflow-wrap:anywhere}
+.note{font-size:13px}
+#entries button{display:block;text-align:left;width:100%;animation:rise .52s both}
+.cal .has{border:1px solid #ae7647}
+.cal button:disabled{opacity:.62;cursor:auto}
+details{border-top:1px solid #ad7a5030;padding:14px 0}
+summary{cursor:pointer}
+details p{white-space:pre-wrap;margin:14px 0 0}
+details[open] p{animation:rise .45s both}
+#readBody .quote{font-size:22px}
+header{top:calc(2% + env(safe-area-inset-top));padding:5px 0}
+main:not(.home) section{mask-image:linear-gradient(transparent 8%,black 13%)}
+#home .lower{font-size:14px}
+section{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+@media(max-height:700px){.hero{top:13%}.hero h1{font-size:32px}.hero p{font-size:14px}.arc{top:42%}.sheet{padding:16px 6% calc(94px + env(safe-area-inset-bottom))}.sheet h2{font-size:23px;margin:6px 0 10px}.lower{margin-top:7px}.home #orb{top:40%;width:76px}.top{margin-top:16dvh}#sky .top{margin-top:14dvh}#sky .ring{width:22dvh}}
+@media(max-width:360px){#home .lower{font-size:12px}.hero h1{font-size:30px}.sheet h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+#theme{letter-spacing:3px;font-size:12px;padding:12px 0}
+#choices{border:none;border-radius:30px;text-align:center;padding:24px 12px 10px;margin:auto;background:var(--milk);color:var(--ink2);max-width:95%}
+#choices .pill{padding:14px}
+#choices::backdrop{background:#39181055;backdrop-filter:blur(12px)}
+#choices [data-tone=rose]{background:#ffd8d4}#choices [data-tone=lilas]{background:#efdefb}#choices [data-tone=ambre]{background:#ffdfaa}
+#done{display:block;margin:auto;padding:16px}
+#land,#wash,.sheet,.cta{transition:background-color .65s,color .65s}
+@media(max-height:660px){.hero h1{font-size:29px;margin:6px 0}.hero{top:12%}.home #orb{top:41%;width:68px}.sheet{padding-bottom:calc(87px + env(safe-area-inset-bottom))}#home .lower button{padding:3px 0}.sheet .cta{height:48px}}
+</style><main class="home"><div id="land"></div><div id="wash"></div>
+<header><button id="theme" aria-label="Changer d’ambiance">AUBELYNE ⌄</button><button class="round glass" id="back"></button></header>
+<div id="orb"><b></b></div>
+<section id="home"><div class="hero"><small id="dateNow"></small><h1>Bonjour<i id="first"></i></h1><p>Que reste-t-il de ta nuit ?</p></div>
+<div class="arc"></div><button style="position:absolute;inset:32% 26% 40%" aria-label="Raconter" data-to="voice"></button>
+<div class="sheet"><h2>Ton rêve de cette nuit</h2><button class="cta" data-to="voice"><u data-i="mic"></u>Raconter mon rêve<u data-i="arrow"></u></button><div class="row lower"><button id="pen">Je préfère écrire</button><button data-to="journal">Ouvrir mon journal ↗</button></div></div></section>
+<section id="journal"><div class="top"><small>Mon journal</small><h1 id="month"></h1><div class="cal"></div><div id="entries"></div><p class="note">Les rêves de cette visite s’effacent au rechargement.</p></div></section>
+<section id="read"><div class="top"><small id="labelRead"></small><h1 id="readTitle"></h1><div id="readBody" class="paper"></div><button class="pill" data-to="journal">← Mon journal</button></div></section>
+<section id="sky"><div class="top center"><small>Astrologie · Exemple</small><h1>Les <i>astres</i></h1></div><aside class="ring"></aside><div class="paper"><div class="row"><button id="birth" class="pill">À ma naissance</button><button id="tonight" class="pill">Cette nuit</button></div><h2 id="astroTitle"></h2><p id="astroCopy"></p><button class="pill" data-to="journal">Mes rêves →</button></div></section>
+<section id="me"><div class="top"><small>Mon espace · Démonstration</small><h1 id="meName"></h1><div class="paper"><h2>Mon rituel</h2><label>Rappel du matin <input type="time" value="07:30"></label></div><div class="paper"><small>Aubelyne Premium</small><h2>9,99 € par mois</h2><button class="pill" id="cancel">Mon abonnement</button><p id="notice"></p></div></div></section>
+<nav></nav><dialog id="choices"><h2>Choisis ton ambiance</h2><button class="pill" data-tone="ambre">Ambre</button> <button class="pill" data-tone="rose">Rosée</button> <button class="pill" data-tone="lilas">Lilas</button><button id="done">Fermer</button></dialog></main>
+</template>
 <!-- Hors parcours · Se connecter -->
 <section class="scr" data-id="login">
   <div class="island"></div><div class="status"><span>7:12</span><i></i></div>
@@ -1008,13 +1003,6 @@ body.client .phone{max-width:510px}
 </section>
 
 
-<div class="tabbar" id="tabbar">
-  <button class="tab" data-go="app-home" data-tab="app-home"><span class="tdot"></span>Ce matin</button>
-  <button class="tab" data-go="app-journal" data-tab="app-journal"><span class="tdot"></span>Journal</button>
-  <button class="tab-center" data-go="app-recit" aria-label="Raconter mon rêve"><span class="plus">+</span>Raconter</button>
-  <button class="tab" data-go="app-ciel" data-tab="app-ciel"><span class="tdot"></span>Ciel</button>
-  <button class="tab" data-go="app-moi" data-tab="app-moi"><span class="tdot"></span>Moi</button>
-</div>
 <div class="toast" id="toast" role="status"></div>
 </div></div>
 </main>
@@ -1072,16 +1060,7 @@ function show(id,dir){
   btnPrev.disabled=(id==='arrival');
   btnNext.disabled=(id==='quotidien');
 
-  var tb=document.getElementById('tabbar');
-  var isApp=id.indexOf('app-')===0;
-  tb.classList.toggle('on',isApp);
-  var tabFor={'app-lecture':'app-journal','app-recit':'app-recit'}[id]||id;
-  tb.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-tab')===tabFor);});
-  if(id==='app-home'||id==='app-moi'){
-    var n=(document.getElementById('nameInput').value||'').trim()||'';
-    var g1=document.getElementById('appGreet');if(g1)g1.textContent=n?'Bonjour, '+n+'.':'Bonjour.';
-    var g2=document.getElementById('appMoiName');if(g2)g2.textContent=n||"Mon espace";
-  }
+  if(id==='app-home')openInside('home');
   if(id==='attente')startAttente();
   morning(scr);
   syncNight(id);
@@ -1094,6 +1073,7 @@ function goNext(){
   if(i>=0&&i<FLOW.length-1)show(FLOW[i+1],'fwd');
 }
 function goPrev(){
+  if(insideCapture){finishCapture(false);return}
   if(current==='login'){show('arrival','back');return;}
   var i=FLOW.indexOf(current);
   if(current==='lecture'){show('ciel','back');return;} if(i>0)show(FLOW[i-1],'back');
@@ -1115,9 +1095,6 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowLeft')goPrev();
 });
 
-
-var cnb=document.getElementById('cancelBtn');
-if(cnb)cnb.addEventListener('click',function(){toast('Parcours de résiliation : 3 clics, sans rétention');});
 
 /* Groupes d'options / plans : sélection unique */
 document.querySelectorAll('[data-group]').forEach(function(g){
@@ -1156,7 +1133,7 @@ const mic=tell.querySelector('#dictBtn'),info=tell.querySelector('#voiceInfo'),c
 const Recognizer=window.SpeechRecognition||window.webkitSpeechRecognition;
 let listening=null;
 function setLook(theme){
-  tell.dataset.theme=theme;
+  tell.dataset.theme=theme;stage.dataset.look=theme;
   tell.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===theme)));
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     tell.querySelectorAll('.invite,.cosmos,.paperTell').forEach((el,k)=>el.animate([{opacity:.1,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:k*65,easing:'ease-out'}));
@@ -1203,6 +1180,7 @@ document.getElementById('voiceStart').onclick=()=>{
 dreamText.oninput=()=>info.textContent='';
 document.getElementById('carry').onclick=()=>{
   if(!dreamText.value.trim()){info.textContent='Un seul mot suffit, ou essaie l’exemple ci-dessous.';dreamText.focus();return}
+  if(insideCapture){finishCapture(true);return}
   show('emotion');
 };
 document.getElementById('sampleDream').onclick=()=>{
@@ -1389,6 +1367,7 @@ function refreshPick(){
 }
 detail.oninput=()=>{clearPick();refreshPick()};
 // Les récits restent en mémoire uniquement, pendant la visite.
+const lunarPrompt='Dans la symbolique astrologique, la Lune évoque les besoins affectifs. De quoi aurais-tu eu besoin à ce moment-là ?';
 const nights=new Map();
 const query=selector=>document.querySelector(selector);
 const pageOf=id=>query('[data-id="'+id+'"]');
@@ -1417,7 +1396,7 @@ function readNight(text,feeling,detail='',area=''){
   else if(/\bmaman\b|mère|père|\bpapa\b/i.test(story))opening='Dans cette scène familiale, reconnais-tu une façon de parler ou un geste qui t’est particulièrement familier ?';
   else if(/\bmer\b|plage|\beau\b/i.test(story))opening='Quand tu repenses à l’eau de ton rêve, as-tu plutôt envie de t’en approcher ou de prendre de la distance ?';
   const reflection={'Apaisée':'Qu’est-ce qui t’a donné ce sentiment de calme ?','Troublée':'Quel détail te trouble encore maintenant ?','Un pincement':'Ce pincement est-il venu pendant le rêve ou au moment de te réveiller ?','Bouleversée':'Tu peux prendre le temps de laisser retomber l’émotion avant d’y revenir.'}[feeling];
-  return {text,title,detail,feeling,area,opening,reflection,stamp:new Date().toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
+  return {date:new Date().toDateString(),text,title,detail,feeling,area,opening,reflection,stamp:new Date().toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
 }
 function renderReading(host,night){
   const box=host.querySelector('.lecture,.letter');
@@ -1429,17 +1408,11 @@ function renderReading(host,night){
   quote.append(el('summary','Relire mes mots'),el('blockquote','« '+night.text+' »'));
   box.replaceChildren(el('p',night.opening));
   if(night.reflection)box.append(el('p',night.reflection));
-  if(host===pageOf('app-lecture')&&night.detail)box.append(el('p','Ton détail · '+night.detail));
-  const astro=el('p','Dans la symbolique astrologique, la Lune évoque les besoins affectifs. De quoi aurais-tu eu besoin à ce moment-là ?');
+
+  const astro=el('p',lunarPrompt);
   const more=el('details','');
   more.append(el('summary','Le lien avec l’astrologie'),astro);
   box.append(quote,more);
-}
-function nightCard(night){
-  const card=el('button','');card.className='dreamcard';
-  card.append(el('small',night.stamp),el('b',night.title),el('p',night.text.slice(0,100)+(night.text.length>100?'…':'')));
-  card.onclick=()=>{renderReading(pageOf('app-lecture'),night);show('app-lecture')};
-  return card;
 }
 function syncNight(id){
   if(id==='lecture'){
@@ -1450,28 +1423,125 @@ function syncNight(id){
     pageOf('bienvenue').querySelector('.card span').textContent=night.title;
     pageOf('bienvenue').querySelector('.card small').textContent=night.stamp;
   }
-  const recent=[...nights.values()].reverse();
-  if(id==='app-home'){
-    const home=pageOf(id);
-    home.querySelector('.phrase p').textContent=recent[0]?.reflection||'Quelle image te reste-t-il de cette nuit ?';
-    home.querySelector('.latest').replaceChildren(...recent.slice(0,1).map(nightCard));
+}
+const interior=pageOf('app-home').attachShadow({mode:'open'});
+interior.append(query('#interior').content.cloneNode(true));
+const q=x=>interior.querySelector(x);
+const icons={mic:'M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 10v2a7 7 0 0014 0v-2M12 19v3',arrow:'M3 12h17m-6-6 6 6-6 6',home:'M2 17h20M6 17a6 6 0 0112 0M12 4v3M4 8l2 2M20 8l-2 2M5 21h14',journal:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',sky:'M20 15A9 9 0 019 3a9 9 0 1011 12M18 3v6M15 6h6',me:'M8 7a4 4 0 108 0 4 4 0 10-8 0M4 21a8 7 0 0116 0',close:'M6 6l12 12M18 6L6 18'}
+function icon(i){return '<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'}
+
+q('nav').replaceChildren();
+['home','journal','voice','sky','me'].forEach((id,i)=>{
+  const b=el('button','');b.id='n'+id;b.dataset.to=id;
+  b.innerHTML=icon(i===2?'mic':id)+['Ce matin','Journal','Raconter','Astro','Moi'][i];
+  q('nav').append(b);
+});
+interior.querySelectorAll('u').forEach(e=>e.outerHTML=icon(e.dataset.i));
+for(const [x,y,w] of [[11,38,43],[76,34,26],[80,51,55],[23,54,19],[64,29,12]]){
+  const b=el('aside','');b.className='drop';
+  b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'px;animation-delay:-'+w/8+'s';
+  q('#home').append(b);
+}
+function displayNight(n){
+  q('#labelRead').textContent=[n.stamp,n.feeling].filter(Boolean).join(' · ');
+  q('#readTitle').textContent=n.title;
+  const box=q('#readBody');box.replaceChildren(el('p',n.opening));
+  for(const [label,body] of [['Mes mots',n.text],['Mon détail',n.detail],['Au réveil',n.reflection],['Et l’astrologie ?',lunarPrompt]]){
+    if(!body)continue;
+    const d=el('details','');d.append(el('summary',label),el('p',body));box.append(d);
   }
-  if(id==='app-journal'){
-    query('#entries').replaceChildren(...(recent.length?recent.map(nightCard):[el('p','Tes rêves apparaîtront ici pendant ta visite.')]));
+  openInside('read');
+}
+function calendar(){
+  const date=new Date(), list=[...nights.values()].reverse();
+  q('#month').textContent=date.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  const cal=q('.cal');cal.replaceChildren();
+  for(const l of 'LMMJVSD')cal.append(el('span',l));
+  const monthDay=d=>new Date(date.getFullYear(),date.getMonth(),d);
+  for(let i=0;i<(monthDay(1).getDay()+6)%7;i++)cal.append(el('span',''));
+  const box=q('#entries');
+  for(let i=1;i<=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();i++){
+    const b=el('button',i),matches=list.filter(n=>n.date===monthDay(i).toDateString());
+    b.disabled=!matches.length;
+    b.className=matches.length?'has':'';
+    b.onclick=()=>{
+      cal.querySelector('.sel')?.classList.remove('sel');b.classList.add('sel');
+      box.replaceChildren();
+      matches.forEach(n=>{
+        const card=el('button','');card.className='paper';
+        card.append(el('small',n.stamp),el('h2',n.title),el('span','Relire →'));
+        card.onclick=()=>displayNight(n);box.append(card);
+      });
+    };
+    cal.append(b);
+  }
+  box.replaceChildren(el('p','Raconte ton premier rêve pour le retrouver ici.'));
+  const available=cal.querySelectorAll('.has');if(available.length)available[available.length-1].click();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    cal.querySelectorAll('button').forEach((b,i)=>b.animate([{opacity:0,translate:'0 12px'},{}],{delay:i*16,duration:350,fill:'backwards'}));
+}
+function astro(natal){
+  q('#birth').setAttribute('aria-pressed',String(natal));q('#tonight').setAttribute('aria-pressed',String(!natal));
+  q('#astroTitle').textContent=natal?'Mon thème de naissance':'La Lune de cette nuit';
+  q('#astroCopy').textContent=natal?'C’est la position des astres au moment de ta naissance. En astrologie, la Lune représente notamment tes besoins affectifs.':'Les astres se déplacent. On compare leur position pendant ton rêve à celle de ta naissance. Ce prototype ne calcule pas encore ces positions.';
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)q('.ring').animate([{scale:.68,opacity:.2},{scale:1,opacity:1}],{duration:720});
+}
+q('#birth').onclick=()=>astro(true);q('#tonight').onclick=()=>astro(false);
+let cancelStep=0;
+q('#cancel').onclick=()=>{
+  cancelStep++;
+  q('#cancel').textContent=['','Résilier mon abonnement','Confirmer la résiliation','Résiliation simulée'][cancelStep];
+  q('#notice').textContent='Simulation sans prélèvement.';
+  if(cancelStep===3)q('#cancel').disabled=true;
+};
+function openInside(id){
+  const name=query('#nameInput').value.trim();
+  q('main').dataset.palette=tell.dataset.theme;
+  q('main').className=id;
+  q('#first').textContent=name?', '+name+'.':'.';
+  q('#meName').textContent=name||'Moi';
+  q('#dateNow').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  q('#back').innerHTML=icon(id==='home'?'sky':'close');
+  q('#back').ariaLabel=id==='home'?'Astrologie':'Accueil';
+  q('#back').onclick=()=>openInside(id==='home'?'sky':'home');
+  interior.querySelectorAll('section').forEach(e=>e.classList.toggle('active',e.id===id));
+  interior.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.to===(id==='read'?'journal':id)));
+  q('#'+id).scrollTop=0;
+  if(id==='journal')calendar();
+  if(id==='sky')astro(true);
+}
+let insideCapture=false;
+function captureAgain(type){
+  insideCapture=true;dreamText.value='';tell.classList.add('again');
+  show('recit');
+  if(type==='write')dreamText.focus();
+}
+interior.addEventListener('click',e=>{
+  const id=e.target.closest('[data-to]')?.dataset.to;
+  if(id==='voice')captureAgain('voice');else if(id)openInside(id);
+});
+q('#pen').onclick=()=>captureAgain('write');
+function finishCapture(read){
+  stopVoice();
+  const text=dreamText.value.trim();
+  insideCapture=false;tell.classList.remove('again');
+  show('app-home');
+  if(read){
+    const night=readNight(text,'');nights.set(Symbol(),night);displayNight(night);
   }
 }
-query('#readNew').onclick=()=>{
-  const field=query('#appDreamText');
-  if(!field.value.trim()){field.focus();return}
-  const night=readNight(field.value.trim(),chosen('app-recit'));
-  nights.set(Symbol(),night);field.value='';
-  renderReading(pageOf('app-lecture'),night);show('app-lecture');
-};
+q('#theme').onclick=()=>q('#choices').showModal();
+q('#done').onclick=()=>q('#choices').close();
+interior.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{
+  setLook(b.dataset.tone);
+  q('main').dataset.palette=b.dataset.tone;
+  q('#choices').close();
+});
 
 const look=new URLSearchParams(location.search).get('style');
 const direct=['ambre','rose','lilas'].includes(look);
 setLook(direct?look:'ambre');
-if(direct)show('recit');
+if(new URLSearchParams(location.search).get('apercu')==='accueil')show('app-home');else if(direct)show('recit');
 
 /* État initial */
 counter.innerHTML='Écran <b>1 / '+FLOW.length+'</b> · '+NAMES.arrival;
