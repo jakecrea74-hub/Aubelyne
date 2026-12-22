@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,"/>
 <title>Aubelyne</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#141736;--night2:#262B5E;--accent:#2230D8;--accent-soft:#EEF0FF;
@@ -471,6 +471,72 @@ body.client .phone{max-width:510px}
 .stage .visual .dew:nth-last-child(4){display:none}
 @media(max-height:700px){.stage .scr .sheet .wheels-wrap{margin-top:10px}.stage .scr .body .card{padding:13px}.stage .scr .body .title{font-size:26px}.stage .arrival .body .title{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.stage .scr *,.stage .scr .body [data-offer]:not([hidden]){animation:none!important;transition:none!important}.stage .title .w{opacity:1!important;transform:none!important}.stage .scr .body .card,.stage .scr .sheet .opt{opacity:1}}
+/* Trois essais de direction pour le récit */
+#tell{--wine:#512e23;--pearl:#fff7e9;--dusk:#bd6d43;--face:'Fraunces',Georgia,serif;--glint:#fffbed;color:var(--wine);font:500 16px/1.4 'DM Sans',sans-serif;padding:0;isolation:isolate;background:var(--pearl);align-items:center}
+#tell .dawnPhoto{position:absolute;inset:0 0 auto;height:89%;min-height:540px;z-index:-1;background:linear-gradient(#fff4dced 0%,#ffe4c7e0 29%,#ffb87022 60%,#a8592126),var(--photo) center 40%/cover;animation:lightfall 16s ease infinite alternate}
+#tell .lookbar{width:100%;padding:calc(12px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:center;justify-content:space-between;flex:none}
+#tell .backbtn{position:static;color:var(--wine);line-height:1;font-size:30px}
+#tell [role=group]{padding:3px;border:1px solid #fff9;border-radius:32px;background:#fffcf65e;display:flex;backdrop-filter:blur(16px)}
+#tell [data-look]{font-size:13px;font-weight:600;min-height:36px;border-radius:28px;padding:0 13px;transition:background .3s}
+#tell [aria-pressed=true][data-look]{background:var(--wine);color:#fff}
+#tell .invite{margin:auto 0 0;padding:24px 12px 0;flex:none}
+#tell .brandline{font-size:11px;letter-spacing:.33em;font-weight:700}
+#tell h2{font:400 clamp(38px,5.55dvh,52px)/1.01 var(--face);letter-spacing:-.05em;margin:15px 0}
+#tell .invite p{font-size:16px;line-height:1.42;margin:0}
+#tell .cosmos{position:relative;width:100%;height:clamp(196px,31dvh,310px);margin:auto 0;flex:none;display:grid;place-items:center}
+#tell .skytrace{position:absolute;top:44%;left:50%;translate:-50% -50%;width:min(100%,410px);color:var(--glint);filter:drop-shadow(0 1px 5px #ad5c2c45);pointer-events:none}
+#tell .lineStar{stroke-dasharray:225;animation:trace 2.2s ease-out both}
+#tell .glint{animation:shine 3s ease-in-out infinite}
+#tell .moonlet{animation:floatDrop 6s ease-in-out infinite alternate}
+#tell .dew:first-of-type{left:11%;top:60%;width:45px}
+#tell .dew:last-of-type{right:21%;top:18%;width:19px;animation-delay:-3s}
+#dictBtn{position:absolute;left:50%;top:44%;translate:-50% -50%;border-radius:100%;color:var(--wine)}
+#dictBtn .orbvoice{position:relative;width:clamp(96px,14dvh,129px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(ellipse at 32% 10%,#fff 0%,#fff0 22%),radial-gradient(circle at 50% 59%,#fff9e7,#ffebc1 31%,var(--nectar,#ffc165) 57%,#fffb 71%);box-shadow:inset 1px 3px 6px white,inset -3px -6px 6px #fff9,0 0 42px 10px var(--nectar,#ffcc85);animation:inhale 4s infinite}
+.orbvoice svg{width:41%}
+.orbvoice:before,.orbvoice:after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--glint);animation:ripple 3.8s infinite}
+.orbvoice:after{animation-delay:-1.9s}
+#dictBtn[aria-pressed=true] .orbvoice,#dictBtn[aria-pressed=true] .orbvoice:before{animation-duration:1s}
+#speakLabel{position:absolute;top:calc(100% + 13px);left:50%;translate:-50% 0;font-size:17px;font-weight:700;white-space:nowrap;padding:7px 21px;background:#fff9efd9;border:1px solid #fff9;backdrop-filter:blur(14px);border-radius:48px}
+#tell .paperTell{background:linear-gradient(#fffaf2ee,var(--pearl));backdrop-filter:blur(20px);border-radius:36px 36px 0 0;padding:22px 24px calc(10px + env(safe-area-inset-bottom));text-align:left;width:100%;flex:none;box-shadow:0 -1px 1px #fff9}
+#tell.active .paperTell{animation:lift .78s cubic-bezier(.15,1.12,.28,1) both}
+#tell label{display:block;font-weight:650;font-size:16px;margin-bottom:9px}
+#tell textarea{border:1px solid #77422121;border-radius:20px;padding:15px 16px;background:#fffe;resize:vertical;color:var(--wine);font:inherit;width:100%;min-height:72px;display:block}
+#tell .cta{margin-top:14px;background:var(--wine);color:var(--pearl);font-weight:600;gap:12px}
+#tell .cta span{font-size:21px}
+#tell .sample{display:block;width:100%;font-size:13px;min-height:42px}
+#voiceInfo:not(:empty){padding:8px 0;font-size:14px}
+#voiceConsent{width:min(90vw,390px);border:0;border-radius:34px;padding:26px;margin:auto;background:var(--pearl);color:var(--wine)}
+#voiceConsent::backdrop{background:#39181055;backdrop-filter:blur(12px)}
+#tell dialog h2{font-size:32px}
+#tell[data-theme=rose]{--pearl:#fff4ed;--wine:#672f43;--nectar:#ffa78f;--glint:#ab5a46;--face:'DM Sans',sans-serif;background:radial-gradient(circle at 40% 42%,#fff6de,#ffcdbf 39%,#ffeedf 82%)}
+#tell[data-theme=rose] .dawnPhoto{opacity:.13;mix-blend-mode:multiply}
+#tell[data-theme=rose] .invite{order:2;text-align:left;width:100%;padding:0 26px 20px;margin:0}
+#tell[data-theme=rose] .brandline{display:none}
+#tell[data-theme=rose] .cosmos{order:1;height:clamp(220px,34dvh,336px)}
+#tell[data-theme=rose] .paperTell{order:3}
+#tell[data-theme=rose] h2{font-size:clamp(33px,4.7dvh,46px);font-weight:500;letter-spacing:-.06em}
+#tell[data-theme=rose] h2 em{font-family:Fraunces,serif}
+#tell[data-theme=rose] .skytrace{animation:rock 10s ease-in-out infinite alternate}
+#tell[data-theme=lilas]{--wine:#50334e;--pearl:#fdf4ef;--nectar:#eeb7dc;--glint:#775775;--face:'Cormorant Garamond',Georgia,serif;background:linear-gradient(#eddaf4,#ffdecb 52%,#fff5dc)}
+#tell[data-theme=lilas] .dawnPhoto{opacity:.21;mask-image:linear-gradient(#000 35%,transparent 84%)}
+#tell[data-theme=lilas] .invite{padding-top:14px}
+#tell[data-theme=lilas] h2{font-size:clamp(39px,6.1dvh,58px);font-weight:600}
+#tell[data-theme=lilas] .paperTell{border-radius:42px 42px 0 0;background:#fff9f5d9}
+#tell[data-theme=lilas] .skytrace ellipse{transform-origin:center;animation:orbit 30s linear infinite}
+#tell[data-theme=lilas] .dew:first-of-type{top:26%;left:18%}
+#tell.active .invite>*{animation:unfold .75s both}
+#tell.active .invite p{animation-delay:.15s}
+@keyframes trace{from{stroke-dashoffset:225}}
+@keyframes shine{50%{opacity:.25}}
+@keyframes rock{to{rotate:18deg}}
+@keyframes lightfall{to{background-position:center 55%}}
+@media(max-height:740px){#tell .invite{padding-top:12px}#tell h2{margin:8px 0}#tell .invite p{font-size:14px}#tell .paperTell{padding:16px 19px calc(4px + env(safe-area-inset-bottom))}#tell .cosmos{height:200px}#tell textarea{padding:10px 12px;min-height:60px}#tell .cta{min-height:48px;height:48px;margin-top:10px}#tell .skytrace{width:88%}#tell #speakLabel{top:calc(100% + 8px);font-size:15px}}
+@media(prefers-reduced-motion:reduce){#tell *,#tell *:before,#tell *:after{animation:none!important;transition:none!important}}
+#tell .skytrace{overflow:visible}
+#tell .dew:last-of-type{right:11%;top:32%}
+#tell .cosmos{overflow:clip;overflow-clip-margin:12px}
+#tell[data-theme=lilas] .skytrace ellipse{rx:123px}
+#tell .paperTell textarea{resize:none}
 </style>
 </head>
 <body class="client"><script>if(new URLSearchParams(location.search).has("dev")){document.body.classList.remove("client")}</script>
@@ -508,21 +574,32 @@ body.client .phone{max-width:510px}
 </section>
 
 <!-- 2 · Raconter son rêve -->
-<section class="scr" data-id="recit">
-  <div class="island"></div><div class="status"><span>7:13</span><i></i></div>
+<section class="scr" data-id="recit" id="tell">
+ <div class="dawnPhoto"></div>
+ <div class="lookbar">
   <button class="backbtn" data-back aria-label="Retour">‹</button>
-  <div class="visual"><span>Cette nuit</span><span class="lueur small vlueur"><span class="halo"></span><span class="core"></span></span></div>
-  <div class="sheet"><div class="prog"><i style="width:8%"></i></div>
-    <p class="kick">Ton récit · exemple modifiable</p>
-    <h3 class="title">Raconte ton rêve, même en vrac.</h3>
-    <div class="field"><textarea id="dreamText" rows="4" aria-label="Ton rêve">Thomas préparait le café dans notre ancienne cuisine. Je me sentais bien.</textarea></div>
-    <div class="dictbar" id="dictbar"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>J'écoute ton rêve…</span></div>
-    <button class="link" id="dictBtn" style="align-self:flex-start;padding-left:0">Essayer la dictée simulée</button>
-    <div class="sp"></div>
-    <button class="cta" data-go="emotion">Continuer</button>
-  </div><div class="homebar"></div>
+  <div role="group" aria-label="Comparer les ambiances"><button data-look="ambre">Ambre</button><button data-look="rose">Rosée</button><button data-look="lilas">Lilas</button></div>
+ </div>
+ <div class="invite"><div class="brandline">AUBELYNE</div><h2>Que reste-t-il<br>de <em>ta nuit ?</em></h2><p>Un visage, une voix, une sensation…<br>Tu peux commencer par là.</p></div>
+ <div class="cosmos">
+  <svg aria-hidden="true" viewBox="0 0 360 200" class="skytrace">
+   <g stroke="currentColor" fill="none" stroke-width=".85"><ellipse cx="180" cy="100" rx="157" ry="62" transform="rotate(-16 180 100)"/><circle cx="180" cy="100" r="87" stroke-dasharray="1 6"/><path class="lineStar" d="M12 80L55 52 75 82 120 64M231 135L277 117 314 146 349 113"/></g>
+   <g fill="currentColor"><circle cx="12" cy="80" r="2"/><circle cx="75" cy="82" r="3"/><circle cx="120" cy="64" r="2"/><circle cx="231" cy="135" r="2"/><circle cx="277" cy="117" r="3"/><circle cx="349" cy="113" r="2"/>
+   <path class="glint" d="M55 42Q56 51 64 52Q56 53 55 62Q54 53 46 52Q54 51 55 42M314 137Q315 145 322 146Q315 147 314 155Q313 147 306 146Q313 145 314 137"/>
+   <path class="moonlet" d="M286 27a17 17 0 1 0 17 23a18 18 0 0 1-17-23"/></g>
+  </svg>
+  <i class="dew"></i><i class="dew"></i>
+  <button id="dictBtn" aria-pressed="false"><span class="orbvoice"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="17" y="5" width="14" height="25" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v7M18 43h12"/></svg></span><span id="speakLabel">Parle-moi</span></button>
+ </div>
+ <div class="paperTell">
+  <label for="dreamText">Ou écris ton rêve</label>
+  <textarea id="dreamText" rows="2" placeholder="Cette nuit, j’ai rêvé que…"></textarea>
+  <div role="status" id="voiceInfo"></div>
+  <button class="cta" id="carry">Continuer <span aria-hidden="true">→</span></button>
+  <button class="sample" id="sampleDream">Découvrir l’exemple de Sandrine</button>
+ </div>
+ <dialog id="voiceConsent"><h2>À voix haute</h2><p id="voiceNotice"></p><button id="voiceStart" class="cta">Activer le micro</button><button class="sample" id="voiceSkip">Je préfère écrire</button></dialog>
 </section>
-
 <!-- 3 · L'émotion au réveil -->
 <section class="scr" data-id="emotion">
   <div class="island"></div><div class="status"><span>7:14</span><i></i></div>
@@ -681,7 +758,7 @@ body.client .phone{max-width:510px}
   <div class="island"></div><div class="status"><span>7:18</span><i></i></div>
   <div class="body" style="justify-content:center">
     <span class="lueur big" role="img" aria-label="Lueur, une lumière chaude"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
-    <h3 class="title">Je lis ton rêve avec ton ciel…</h3>
+    <h3 class="title">Ta lecture d’exemple…</h3>
     <p class="loadline" id="loadLine">Je relis ton récit…</p>
     <div class="loadbar"><i></i></div>
     <button class="link" data-go="lecture" style="color:#B9BDE0;margin-top:22px">Passer l'attente</button>
@@ -1000,6 +1077,7 @@ function toast(msg){
 function clearAttente(){attenteTimers.forEach(clearTimeout);attenteTimers=[];var s=document.querySelector('[data-id="attente"]');if(s)s.classList.remove('attente-on');}
 
 function show(id,dir){
+  if(current==="recit"){stopVoice();info.textContent=""}
   if(!document.querySelector('[data-id="'+id+'"]'))return;
   clearAttente();
   if(statTimer){cancelAnimationFrame(statTimer);statTimer=null;}
@@ -1105,18 +1183,67 @@ document.getElementById('loginMail').addEventListener('click',function(){
 });
 
 /* Dictée simulée */
-var dictBtn=document.getElementById('dictBtn'),dictBar=document.getElementById('dictbar'),dreamText=document.getElementById('dreamText'),dictBusy=false;
-dictBtn.addEventListener('click',function(){
-  if(dictBusy)return;dictBusy=true;
-  dictBar.classList.add('on');dictBtn.textContent='Écoute en cours…';
-  setTimeout(function(){
-    dictBar.classList.remove('on');dictBtn.textContent='Dicter plutôt qu\u2019écrire';dictBusy=false;
-    var add=' Et au loin, une voix que je connais.';
-    if(dreamText.value.indexOf('une voix que je connais')===-1)dreamText.value+=add;
-    toast('Phrase ajoutée à ton récit');
-  },2600);
-});
-
+const tell=document.getElementById('tell'), dreamText=document.getElementById('dreamText');
+const mic=tell.querySelector('#dictBtn'),info=tell.querySelector('#voiceInfo'),consent=tell.querySelector('dialog');
+const Recognizer=window.SpeechRecognition||window.webkitSpeechRecognition;
+let listening=null;
+function setLook(theme){
+  tell.dataset.theme=theme;
+  tell.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===theme)));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    tell.querySelectorAll('.invite,.cosmos,.paperTell').forEach((el,k)=>el.animate([{opacity:.1,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:k*65,easing:'ease-out'}));
+  }
+}
+tell.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>setLook(b.dataset.look));
+function stopVoice(){
+  if(!listening)return;
+  const session=listening;listening=null;
+  session.abort();mic.setAttribute('aria-pressed','false');
+  mic.lastElementChild.textContent='Parle-moi';dreamText.readOnly=false;
+}
+function keyboard(){
+  info.textContent='Tu peux écrire ou toucher le micro de ton clavier pour dicter.';
+  dreamText.focus();
+}
+mic.onclick=()=>{
+  if(listening){listening.stop();return}
+  if(!Recognizer){keyboard();return}
+  document.getElementById('voiceNotice').textContent='Pour transcrire tes mots, ton navigateur peut envoyer ta voix à son service de dictée. Tu peux aussi écrire ton rêve.';
+  consent.showModal();
+};
+document.getElementById('voiceSkip').onclick=()=>{consent.close();dreamText.focus()};
+document.getElementById('voiceStart').onclick=()=>{
+  consent.close();
+  try{
+    const voice=new Recognizer(),prefix=dreamText.value.trim();
+    listening=voice;voice.lang='fr-FR';voice.interimResults=true;
+    voice.onresult=e=>{
+      if(listening!==voice)return;
+      dreamText.value=[prefix,...Array.from(e.results,r=>r[0].transcript)].join(' ').trim();
+      dreamText.scrollTop=dreamText.scrollHeight;
+    };
+    voice.onstart=()=>{
+      if(listening!==voice)return;
+      mic.setAttribute('aria-pressed','true');mic.lastElementChild.textContent='Terminer';
+      dreamText.readOnly=true;info.textContent='Je t’écoute…';
+    };
+    voice.onerror=()=>{if(listening===voice){stopVoice();keyboard()}};
+    voice.onend=()=>{if(listening===voice){stopVoice();info.textContent=dreamText.value.trim()?'Tu peux relire ou corriger tes mots.':'Je n’ai rien entendu. Tu peux réessayer.'}};
+    voice.start();
+  }catch{stopVoice();keyboard()}
+};
+dreamText.oninput=()=>info.textContent='';
+document.getElementById('carry').onclick=()=>{
+  if(!dreamText.value.trim()){info.textContent='Un seul mot suffit, ou essaie l’exemple ci-dessous.';dreamText.focus();return}
+  show('emotion');
+};
+document.getElementById('sampleDream').onclick=()=>{
+  if(dreamText.value.trim()&&!confirm('Remplacer ton texte par l’exemple de Sandrine ?'))return;
+  stopVoice();
+  dreamText.value='Thomas préparait le café dans notre ancienne cuisine. Je me sentais bien.';
+  info.textContent='Exemple de Sandrine · Tu peux le modifier.';
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
 /* Prénom -> accueil personnalisé ; ville -> carte */
 function setGreeting(){
   var n=(document.getElementById('nameInput').value||'').trim()||'Sandrine';
@@ -1265,6 +1392,10 @@ document.getElementById('noTimeBtn').addEventListener('click',()=>unknownTime=tr
 document.querySelector('[data-id=heure] .cta').addEventListener('click',()=>unknownTime=false);
 window.addEventListener('resize',()=>{if(current==='arrival'||stage.querySelector('.active .visual'))morning(stage.querySelector('.active'))});
 morning(stage.querySelector('.active'));
+const look=new URLSearchParams(location.search).get('style');
+const direct=['ambre','rose','lilas'].includes(look);
+setLook(direct?look:'ambre');
+if(direct)show('recit');
 
 /* État initial */
 counter.innerHTML='Écran <b>1 / '+FLOW.length+'</b> · '+NAMES.arrival;
