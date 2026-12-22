@@ -579,8 +579,50 @@ body.client #inside{padding:0;overflow:hidden}
 #stage[data-look=rose] .visual{background-image:linear-gradient(#ffdbe4ad,#ffd5c571,#873a4c99),var(--photo)}
 #stage[data-look=lilas] .sheet{background:#fffbfff7}
 #stage[data-look=rose] .sheet{background:#fff7f4f7}
+.beads{display:flex;gap:7px;margin:6px 0 19px}
+.beads i{background:#e2d3d9;border-radius:20px;height:5px;flex:1}
+.beads i.lit{background:linear-gradient(90deg,#a7668c,#f4b770);animation:fillBead .4s ease-out both;transform-origin:left}
+@keyframes fillBead{from{transform:scaleX(0)}}
+:is(.lecture,#cityOptions,#readBody,#reviewBody,#daily,#astroCopy) :is(.pick,.pill),.quiet,#readBody input,#daily textarea,.lecture input,.lecture textarea,#readBody textarea{font:500 16px/1.35 "DM Sans",sans-serif;border:1px solid #fff9;border-radius:22px;background:#ffffffad;color:#502e50;padding:13px 15px;display:block;margin:10px 0;width:100%;overflow-wrap:anywhere;box-shadow:0 6px 16px #80435c0d}
+:is(.lecture,#readBody,#daily) button[aria-pressed=true]{background:#5c3559;color:white}
+:is(.lecture,#readBody) .quiet{box-shadow:none;background:transparent;border:0;text-decoration:underline;font-size:14px}
+#readBody .cta,#daily .cta{margin-top:16px}
+#daily textarea,.lecture textarea,#readBody textarea{min-height:90px}
+.tagCloud{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tagCloud span{border-radius:24px;padding:12px 16px;background:#ffedc5;box-shadow:inset 2px 3px 4px white;font:italic 20px Fraunces,Georgia,serif}
+.stage .scr .lecture .takeaway,.takeaway{font:italic 29px/1.25 Fraunces,Georgia,serif}
+#cityOptions{width:100%;max-height:180px;overflow:auto}
+#cityStatus{font-size:14px}
+#birthMap small{display:block}
+.stage .scr .lecture details p{font-size:16px}
+.stage [data-id=lecture] .body #chapterNext{order:6}
+#read .paper,#review .paper,#ritual .paper{padding:21px}
+#read .paper p,#review .paper p{font-size:17px}
+#read .paper .takeaway{font-size:26px}
+#readBody details{overflow-wrap:anywhere}
+#review details button{text-align:left}
+#review summary{padding:8px 0}
+#daily .pill{width:auto;display:inline-block;margin:4px;padding:10px}
+#review #reviewBody h2,#daily h2{margin-top:20px}
+#noDream{width:100%;text-align:center;font-size:14px;margin:9px 0 0;padding:7px}
+#home .sheet{padding-top:17px}
+#home .lower{margin-top:6px}
+#home .sheet h2{margin:5px 0 12px}
+#review #reviewBody,#daily{overflow-wrap:anywhere}
+#month{font-size:34px}
+#prevMonth,#nextMonth{padding:10px 14px}
+main.review #orb,main.ritual #orb{width:26px;left:64%;top:5%}
+nav button{min-width:0}
+#storagePanel button{display:block;margin-top:12px}
+button[hidden]{display:none!important}
+#readTitle,#readBody,.tagCloud span{overflow-wrap:anywhere}
+#entries h2{font-size:23px}
+#read .top,#journal .top,#review .top,#ritual .top{margin-top:max(90px,13dvh)}
+@media(max-height:770px){.home #orb{top:39%;width:82px}.home .arc{top:39%}.hero{top:12%}.hero h1{font-size:32px;margin:7px 0}#noDream{margin:0;padding:6px}#home .sheet h2{display:none}#home .sheet{padding-top:22px}}
+@media(max-height:620px){.home #orb{top:38%;width:64px}.hero p{display:none}}
+@media(prefers-reduced-motion:reduce){.beads i.lit{animation:none}}
 </style>
-</head>
+<style>.stage .scr.active .lecture p:nth-child(n){animation:none}</style></head>
 <body class="client"><script>if(new URLSearchParams(location.search).has("dev")){document.body.classList.remove("client")}</script>
 <header class="toolbar">
   <span class="brand"><span class="bdot"></span>Aubelyne · prototype</span>
@@ -611,7 +653,7 @@ body.client #inside{padding:0;overflow:hidden}
     <div class="skycard glass"><span class="dot warm"></span><span><b>Ta première lecture est offerte</b><small>Sans compte ni carte bancaire</small></span></div>
     <div class="sp"></div>
     <button class="cta light" data-go="recit">Raconter mon rêve</button>
-    <button class="link" data-go="login">Déjà un compte ? Se connecter</button>
+    <button class="link" data-go="app-home">Découvrir sans raconter de rêve</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -731,7 +773,7 @@ body.client #inside{padding:0;overflow:hidden}
   <div class="sheet"><div class="prog"><i style="width:48%"></i></div>
     <p class="kick">Astrologie</p>
     <h3 class="title">Ton jour de naissance</h3>
-    <p class="sub">Il pose ton Soleil et ta Lune.</p>
+    <p class="sub">Elle sert à calculer la position du Soleil et de la Lune.</p>
     <div class="wheels-wrap"><div class="wheel-band"></div>
       <div class="wheels">
         <div class="wheel-col" id="wDay" aria-label="Jour"></div>
@@ -776,10 +818,11 @@ body.client #inside{padding:0;overflow:hidden}
     <p class="kick">Astrologie</p>
     <h3 class="title">Où es-tu née ?</h3>
     <p class="sub">La ville suffit.</p>
-    <input class="biginput sm" id="cityInput" type="text" value="Lyon" autocomplete="off" aria-label="Ville de naissance"/>
-    <button class="card" id="cityCard" type="button"><span class="dot"></span><span><b id="cityName">Lyon</b><small>France</small></span></button>
+    <input class="biginput sm" id="cityInput" type="text" placeholder="Ville de naissance" autocomplete="off" aria-label="Ville de naissance"/>
+    <p id="cityStatus" role="status"></p><div id="cityOptions"></div>
     <div class="sp"></div>
-    <button class="cta" data-go="ciel">Voir un exemple de profil</button>
+    <button class="cta" id="makeChart">Voir mon profil astrologique</button>
+    <button class="link" id="skipChart">Continuer sans profil</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -789,14 +832,9 @@ body.client #inside{padding:0;overflow:hidden}
   <button class="backbtn" data-back aria-label="Retour">‹</button>
   <div class="body fadein">
     <span class="lueur" role="img" aria-label="Lueur, une lumière chaude"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
-    <p class="kick">Démonstration · Signes fictifs</p><h3 class="title">Ton profil astrologique</h3>
-    <div style="width:100%">
-      <div class="card"><span class="dot warm"></span><span><b>Soleil en Bélier</b><small>ton élan</small></span></div>
-      <div class="card"><span class="dot lav"></span><span><b>Lune en Balance</b><small>ton cœur de nuit</small></span></div>
-      <div class="card"><span class="dot sage"></span><span><b id="asc">Ascendant Cancer</b><small>ta sensibilité</small></span></div>
-    </div>
-    <div class="sp"></div>
-    <button class="cta light" data-go="attente">Découvrir ma lecture</button>
+    <p class="kick">À ta naissance</p><h3 class="title">Ton profil astrologique</h3>
+    <div id="birthMap" style="width:100%"></div><div class="sp"></div>
+    <button class="cta light" id="readOrSave">Découvrir ma lecture</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -821,7 +859,7 @@ body.client #inside{padding:0;overflow:hidden}
     <h3 class="title"></h3>
     <div class="lecture"></div>
     <div class="sp"></div>
-    <aside id="echoNight" hidden><b>Le détail que tu as choisi</b><p></p></aside><button class="cta" style="align-self:stretch" data-go="engagement">Garder dans mon journal</button>
+    <aside id="echoNight" hidden><b>Le détail que tu as choisi</b><p></p></aside><button class="cta" style="align-self:stretch" id="chapterNext">Approfondir ma lecture</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -846,15 +884,12 @@ body.client #inside{padding:0;overflow:hidden}
   <button class="backbtn" data-back aria-label="Retour">‹</button>
   <div class="body">
     <span class="lueur small"><span class="trail"></span><span class="halo"></span><span class="core"></span></span>
-    <p class="kick" style="margin-top:10px">Ton compte · Simulation</p>
-    <h3 class="title">Garde cette lecture.</h3>
-    <p class="sub">Un compte la met à l'abri, avec ton profil et ton journal.</p>
-    <div style="width:100%;margin-top:26px">
-      <button class="outline" data-go="paywall">Continuer avec Google</button>
-      <button class="outline" id="mailBtn">Recevoir un lien par e-mail</button>
-    </div>
+    <p class="kick">Ton journal</p>
+    <h3 class="title">Retrouver tes nuits demain ?</h3>
+    <p class="sub">Tu peux garder tes rêves, tes notes et ton profil dans ce navigateur. Les personnes qui utilisent ce navigateur pourront les lire.</p>
     <div class="sp"></div>
-    <button class="link" data-go="paywall">Plus tard</button>
+    <button class="cta" id="saveHere">Garder sur cet appareil</button>
+    <button class="link" data-go="paywall">Cette visite seulement</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -901,7 +936,7 @@ body.client #inside{padding:0;overflow:hidden}
       <b>Bonjour. Que reste-t-il de ta nuit ?</b>
       <p>Quelques mots suffisent pour commencer.</p>
     </div>
-    <div class="widget"><span class="lueur small"><span class="halo"></span><span class="core"></span></span><span><b>Astrologie du matin</b><small>Lune en Balance · Ta lecture est prête</small></span></div>
+    <div class="widget"><span class="lueur small"><span class="halo"></span><span class="core"></span></span><span><b>Astrologie du matin</b><small>Le repère lunaire du jour</small></span></div>
     <div class="steps">
       <div class="stepr"><b>1</b><span>Sur iPhone, ouvre Partager dans Safari</span></div>
       <div class="stepr"><b>2</b><span>Choisis « Sur l’écran d’accueil »</span></div>
@@ -982,17 +1017,61 @@ section{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 #sky .top{margin-top:calc(76px + env(safe-area-inset-top))}
 #sky .top h1{margin-bottom:0}
 @media(max-height:700px){#sky .orbitFrame{width:min(54vw,24dvh);margin:18px auto 22px}}
+.beads{display:flex;gap:7px;margin:6px 0 19px}
+.beads i{background:#e2d3d9;border-radius:20px;height:5px;flex:1}
+.beads i.lit{background:linear-gradient(90deg,#a7668c,#f4b770);animation:fillBead .4s ease-out both;transform-origin:left}
+@keyframes fillBead{from{transform:scaleX(0)}}
+:is(.lecture,#cityOptions,#readBody,#reviewBody,#daily,#astroCopy) :is(.pick,.pill),.quiet,#readBody input,#daily textarea,.lecture input,.lecture textarea,#readBody textarea{font:500 16px/1.35 "DM Sans",sans-serif;border:1px solid #fff9;border-radius:22px;background:#ffffffad;color:#502e50;padding:13px 15px;display:block;margin:10px 0;width:100%;overflow-wrap:anywhere;box-shadow:0 6px 16px #80435c0d}
+:is(.lecture,#readBody,#daily) button[aria-pressed=true]{background:#5c3559;color:white}
+:is(.lecture,#readBody) .quiet{box-shadow:none;background:transparent;border:0;text-decoration:underline;font-size:14px}
+#readBody .cta,#daily .cta{margin-top:16px}
+#daily textarea,.lecture textarea,#readBody textarea{min-height:90px}
+.tagCloud{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tagCloud span{border-radius:24px;padding:12px 16px;background:#ffedc5;box-shadow:inset 2px 3px 4px white;font:italic 20px Fraunces,Georgia,serif}
+.stage .scr .lecture .takeaway,.takeaway{font:italic 29px/1.25 Fraunces,Georgia,serif}
+#cityOptions{width:100%;max-height:180px;overflow:auto}
+#cityStatus{font-size:14px}
+#birthMap small{display:block}
+.stage .scr .lecture details p{font-size:16px}
+.stage [data-id=lecture] .body #chapterNext{order:6}
+#read .paper,#review .paper,#ritual .paper{padding:21px}
+#read .paper p,#review .paper p{font-size:17px}
+#read .paper .takeaway{font-size:26px}
+#readBody details{overflow-wrap:anywhere}
+#review details button{text-align:left}
+#review summary{padding:8px 0}
+#daily .pill{width:auto;display:inline-block;margin:4px;padding:10px}
+#review #reviewBody h2,#daily h2{margin-top:20px}
+#noDream{width:100%;text-align:center;font-size:14px;margin:9px 0 0;padding:7px}
+#home .sheet{padding-top:17px}
+#home .lower{margin-top:6px}
+#home .sheet h2{margin:5px 0 12px}
+#review #reviewBody,#daily{overflow-wrap:anywhere}
+#month{font-size:34px}
+#prevMonth,#nextMonth{padding:10px 14px}
+main.review #orb,main.ritual #orb{width:26px;left:64%;top:5%}
+nav button{min-width:0}
+#storagePanel button{display:block;margin-top:12px}
+button[hidden]{display:none!important}
+#readTitle,#readBody,.tagCloud span{overflow-wrap:anywhere}
+#entries h2{font-size:23px}
+#read .top,#journal .top,#review .top,#ritual .top{margin-top:max(90px,13dvh)}
+@media(max-height:770px){.home #orb{top:39%;width:82px}.home .arc{top:39%}.hero{top:12%}.hero h1{font-size:32px;margin:7px 0}#noDream{margin:0;padding:6px}#home .sheet h2{display:none}#home .sheet{padding-top:22px}}
+@media(max-height:620px){.home #orb{top:38%;width:64px}.hero p{display:none}}
+@media(prefers-reduced-motion:reduce){.beads i.lit{animation:none}}
 </style>
 <main class="home"><div id="land"></div><div id="wash"></div>
 <header><button id="theme" aria-label="Changer d’ambiance">AUBELYNE ⌄</button><button class="round glass" id="back"></button></header>
 <div id="orb"><b></b></div>
 <section id="home"><div class="hero"><small id="dateNow"></small><h1>Bonjour<i id="first"></i></h1><p>Que reste-t-il de ta nuit ?</p></div>
 <div class="arc"></div><button style="position:absolute;inset:32% 26% 40%" aria-label="Raconter" data-to="voice"></button>
-<div class="sheet"><h2>Ton rêve de cette nuit</h2><button class="cta" data-to="voice"><u data-i="mic"></u>Raconter mon rêve<u data-i="arrow"></u></button><div class="row lower"><button id="pen">Je préfère écrire</button><button data-to="journal">Ouvrir mon journal ↗</button></div></div></section>
-<section id="journal"><div class="top"><small>Mon journal</small><h1 id="month"></h1><div class="cal"></div><div id="entries"></div><p class="note">Les rêves de cette visite s’effacent au rechargement.</p></div></section>
-<section id="read"><div class="top"><small id="labelRead"></small><h1 id="readTitle"></h1><div id="readBody" class="paper"></div><button class="pill" data-to="journal">← Mon journal</button></div></section>
-<section id="sky"><div class="top center"><small>Astrologie · Exemple</small><h1>Les <i>astres</i></h1></div><div class="orbitFrame" aria-hidden="true"><aside class="ring"></aside></div><div class="paper"><div class="row"><button id="birth" class="pill">À ma naissance</button><button id="tonight" class="pill">Cette nuit</button></div><h2 id="astroTitle"></h2><p id="astroCopy"></p><button class="pill" data-to="journal">Mes rêves →</button></div></section>
-<section id="me"><div class="top"><small>Mon espace · Démonstration</small><h1 id="meName"></h1><div class="paper"><h2>Mon rituel</h2><label>Rappel du matin <input type="time" value="07:30"></label></div><div class="paper"><small>Aubelyne Premium</small><h2>9,99 € par mois</h2><button class="pill" id="cancel">Mon abonnement</button><p id="notice"></p></div></div></section>
+<div class="sheet"><h2>Ton rêve de cette nuit</h2><button class="cta" data-to="voice"><u data-i="mic"></u>Raconter mon rêve<u data-i="arrow"></u></button><div class="row lower"><button id="pen">Je préfère écrire</button><button data-to="journal">Mon journal ↗</button></div><button id="noDream">Je ne me souviens de rien ce matin</button></div></section>
+<section id="journal"><div class="top"><small>Mon journal</small><div class="row"><button id="prevMonth" aria-label="Mois précédent">‹</button><h1 id="month"></h1><button id="nextMonth" aria-label="Mois suivant">›</button></div><button class="pill" data-to="review">Le fil de mes nuits ↗</button><div class="cal"></div><div id="entries"></div><p class="note" id="storageText"></p></div></section>
+<section id="read"><div class="top"><small id="labelRead"></small><h1 id="readTitle"></h1><div id="readBody" class="paper"></div><button class="pill" id="eraseOne">Supprimer ce rêve</button></div></section>
+<section id="sky"><div class="top center"><small>Astrologie</small><h1>Les <i>astres</i></h1></div><div class="orbitFrame" aria-hidden="true"><aside class="ring"></aside></div><div class="paper"><div class="row"><button id="birth" class="pill">À ma naissance</button><button id="tonight" class="pill">Cette nuit</button></div><h2 id="astroTitle"></h2><div id="astroCopy"></div><button class="pill" data-to="journal">Mes rêves →</button></div></section>
+<section id="review"><div class="top"><small>Mon histoire</small><h1>Le fil de <i>mes nuits</i></h1><div id="reviewBody" class="paper"></div><button class="pill" data-to="journal">Journal</button></div></section>
+<section id="ritual"><div class="top"><small>Mon rituel</small><h1>Ce <i>matin</i></h1><div class="paper" id="daily"></div></div></section>
+<section id="me"><div class="top"><small>Mon espace · Démonstration</small><h1 id="meName"></h1><div class="paper" id="storagePanel"><h2>Mon journal</h2><p id="storage"></p><p class="note">Sur cet appareil, toute personne qui utilise ce navigateur pourra lire les récits.</p><button class="pill" id="enable">Enregistrer sur cet appareil</button><button class="pill" id="editProfile">Modifier mon profil astro</button><button class="pill" id="remove">Effacer mes données</button></div><div class="paper"><h2>Mon rituel</h2><label>Rappel du matin <input type="time" value="07:30"></label></div><div class="paper"><small>Aubelyne Premium</small><h2>9,99 € par mois</h2><button class="pill" id="cancel">Mon abonnement</button><p id="notice"></p></div></div></section>
 <nav></nav><dialog id="choices"><h2>Choisis ton ambiance</h2><button class="pill" data-tone="ambre">Ambre</button> <button class="pill" data-tone="rose">Rosée</button> <button class="pill" data-tone="lilas">Lilas</button><button id="done">Fermer</button></dialog></main>
 </template>
 <!-- Hors parcours · Se connecter -->
@@ -1028,6 +1107,7 @@ section{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <button class="plan-close" id="planClose" type="button">Fermer</button>
   </div>
 </div>
+<script src="/astro.js"></script><script src="/time.js"></script><script src="/ritual.js"></script>
 <script>
 var FLOW=['arrival','recit','emotion','domaine','preuve','symboles','prenom','date','heure','lieu','ciel','attente','lecture','engagement','compte','paywall','bienvenue','quotidien'];
 var NAMES={arrival:'Arrivée',recit:'Raconter son rêve',emotion:"L'émotion au réveil",domaine:'Le domaine',preuve:'La preuve',symboles:'Premiers symboles',prenom:'Le prénom',date:'La date',heure:"L'heure",lieu:'Le lieu',ciel:'Ton profil astrologique',attente:"L'attente",lecture:"L'interprétation",engagement:"L'engagement",compte:'Sauvegarder ma lecture',paywall:'Le paywall',bienvenue:'Bienvenue',quotidien:'Au quotidien',login:'Se connecter','app-home':'App · Ce matin','app-recit':'App · Raconter','app-journal':'App · Journal','app-lecture':'App · Lecture','app-ciel':'App · Ciel','app-moi':'App · Moi'};
@@ -1054,6 +1134,9 @@ function toast(msg){
 function clearAttente(){attenteTimers.forEach(clearTimeout);attenteTimers=[];var s=document.querySelector('[data-id="attente"]');if(s)s.classList.remove('attente-on');}
 
 function show(id,dir){
+  if(insideCapture&&id==='domaine'){finishCapture(true);return}
+  if(insideCapture&&id==='emotion')pageOf('emotion').querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));
+
   if(current==="recit"){stopVoice();info.textContent=""}
   if(!document.querySelector('[data-id="'+id+'"]'))return;
   clearAttente();
@@ -1077,7 +1160,7 @@ function show(id,dir){
   morning(scr);
   syncNight(id);
   if(id==='bienvenue')setGreeting();
-  if(id==='date'||id==='heure'){wheelsDone=true;setTimeout(initWheelPositions,60);}
+  if(id==='date'||id==='heure'){wheelsDone=true;initWheelPositions();}
 }
 function goNext(){
   if(current==='login'){show('arrival','back');return;}
@@ -1085,10 +1168,10 @@ function goNext(){
   if(i>=0&&i<FLOW.length-1)show(FLOW[i+1],'fwd');
 }
 function goPrev(){
-  if(insideCapture){finishCapture(false);return}
+  if(insideCapture){if(current==='emotion')show('recit');else finishCapture(false);return}
   if(current==='login'){show('arrival','back');return;}
   var i=FLOW.indexOf(current);
-  if(current==='lecture'){show('ciel','back');return;} if(i>0)show(FLOW[i-1],'back');
+  if(editingProfile&&current==='date'){editingProfile=false;show('app-home');openInside('me');return}if(current==='lecture'){show('symboles','back');return;} if(i>0)show(FLOW[i-1],'back');
 }
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');
@@ -1126,20 +1209,7 @@ cb.addEventListener('click',function(){
   if(done)setTimeout(function(){if(current==='engagement')show('compte','fwd');},800);
 });
 
-/* Compte & connexion : états simulés du prototype */
-document.getElementById('mailBtn').addEventListener('click',function(){
-  this.textContent='Lien envoyé — vérifie ta boîte mail';this.classList.add('ok');
-  var b=this;setTimeout(function(){show('paywall','fwd');},900);
-});
-document.getElementById('loginGoogle').addEventListener('click',function(){
-  this.textContent='Connexion…';var b=this;
-  setTimeout(function(){b.textContent='Continuer avec Google';toast('Connexion simulée — bon retour');show('app-home','fwd');},700);
-});
-document.getElementById('loginMail').addEventListener('click',function(){
-  this.textContent='Lien envoyé — vérifie ta boîte mail';this.classList.add('ok');
-});
-
-/* Dictée simulée */
+/* Récit */
 const tell=document.getElementById('tell'), dreamText=document.getElementById('dreamText');
 const mic=tell.querySelector('#dictBtn'),info=tell.querySelector('#voiceInfo'),consent=tell.querySelector('dialog');
 const Recognizer=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1192,7 +1262,7 @@ document.getElementById('voiceStart').onclick=()=>{
 dreamText.oninput=()=>info.textContent='';
 document.getElementById('carry').onclick=()=>{
   if(!dreamText.value.trim()){info.textContent='Un seul mot suffit, ou essaie l’exemple ci-dessous.';dreamText.focus();return}
-  if(insideCapture){finishCapture(true);return}
+  if(insideCapture){show('emotion');return}
   show('emotion');
 };
 document.getElementById('sampleDream').onclick=()=>{
@@ -1209,10 +1279,6 @@ function setGreeting(){
   g.removeAttribute('data-split');g.textContent=n?'Bonjour, '+n+'.':'Bonjour.';splitWords(g);
 }
 var cityInput=document.getElementById('cityInput');
-cityInput.addEventListener('input',function(){
-  document.getElementById('cityName').textContent=cityInput.value.trim()||'—';
-});
-document.getElementById('cityCard').addEventListener('click',function(){cityInput.focus();});
 document.getElementById('noTimeBtn').addEventListener('click',function(){show('lieu','fwd');});
 
 /* Preuve : le chiffre compte */
@@ -1267,7 +1333,7 @@ function updateSums(){
 }
 function initWheelPositions(){
   ['wDay','wMonth','wYear','wHour','wMin'].forEach(function(id){
-    var col=document.getElementById(id);
+    var col=document.getElementById(id);if(!col.offsetHeight)return;
     var idx=col.dataset.touched?parseInt(col.dataset.idx||col.dataset.def,10):parseInt(col.dataset.def,10);
     col.scrollTop=idx*36;
     markWheel(col);
@@ -1278,12 +1344,12 @@ function initWheelPositions(){
   var days=[],i;for(i=1;i<=31;i++)days.push(String(i));
   var years=[];for(i=1940;i<=2010;i++)years.push(String(i));
   var hours=[];for(i=0;i<24;i++)hours.push((i<10?'0':'')+i);
-  var mins=[];for(i=0;i<60;i+=5)mins.push((i<10?'0':'')+i);
+  var mins=[];for(i=0;i<60;i++)mins.push((i<10?'0':'')+i);
   fillWheel('wDay',days,13);
   fillWheel('wMonth',MONTHS,3);
   fillWheel('wYear',years,44);
   fillWheel('wHour',hours,6);
-  fillWheel('wMin',mins,7);
+  fillWheel('wMin',mins,35);
 })();
 
 /* Plan des écrans */
@@ -1343,7 +1409,7 @@ function morning(scr){
     }
     refreshPick();
   }
-  if(scr.dataset.id==='ciel')document.getElementById('asc').textContent=unknownTime?'Ascendant inconnu':'Ascendant Cancer';
+  if(scr.dataset.id==='ciel'){chart();query('#readOrSave').textContent=editingProfile?'Garder ce profil':'Découvrir ma lecture'}
   if(scr.dataset.id==='paywall')renderOffer(0);
 }
 for(const host of document.querySelectorAll('.visual,.arrival,.dawn,.app-hero')){
@@ -1436,32 +1502,7 @@ function readNight(text,feeling,detail='',area=''){
   }
   return {date:new Date().toDateString(),text,title,detail,feeling,area,opening,reflection,astro,stamp:new Date().toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
 }
-function renderReading(host,night){
-  const box=host.querySelector('.lecture,.letter');
-  box.classList.toggle('coffee',night.text===example);
-  host.querySelector('h3').textContent=night.title;
-  if(host===pageOf('lecture'))query('#echoNight').hidden=!night.detail||night.detail===night.text;
-  host.querySelector('.kick,.app-kick').textContent='Une lecture possible';
-  const quote=el('details','');
-  quote.append(el('summary','Relire mes mots'),el('blockquote','« '+night.text+' »'));
-  box.replaceChildren(el('p',night.opening));
-  if(night.reflection)box.append(el('p',night.reflection));
-
-  const astro=el('p',night.astro);
-  const more=el('details','');
-  more.append(el('summary','Le lien avec l’astrologie'),astro);
-  box.append(quote,more);
-}
-function syncNight(id){
-  if(id==='lecture'){
-    const detailText=query('#echoNight p').textContent;
-    const night=readNight(dreamText.value.trim(),chosen('emotion'),detailText,chosen('domaine'));
-    nights.set('first',night);
-    renderReading(pageOf('lecture'),night);
-    pageOf('bienvenue').querySelector('.card span').textContent=night.title;
-    pageOf('bienvenue').querySelector('.card small').textContent=night.stamp;
-  }
-}
+function syncNight(id){if(id==='lecture')onChapter()}
 const interior=pageOf('app-home').attachShadow({mode:'open'});
 interior.append(query('#interior').content.cloneNode(true));
 const q=x=>interior.querySelector(x);
@@ -1481,17 +1522,11 @@ for(const [x,y,w] of [[11,38,43],[76,34,26],[80,51,55],[23,54,19],[64,29,12]]){
   q('#home').append(b);
 }
 function displayNight(n){
-  q('#labelRead').textContent=[n.stamp,n.feeling].filter(Boolean).join(' · ');
-  q('#readTitle').textContent=n.title;
-  const box=q('#readBody');box.replaceChildren(el('p',n.opening));if(n.reflection)box.append(el('p',n.reflection));
-  for(const [label,body] of [['Mes mots',n.text],['Mon détail',n.detail],['Le lien avec l’astrologie',n.astro]]){
-    if(!body)continue;
-    const d=el('details','');d.append(el('summary',label),el('p',body));box.append(d);
-  }
-  openInside('read');
+  openInside('read');q('#read').dataset.night=n.id;
+  chapters(n,q('#readBody'),false)
 }
 function calendar(){
-  const date=new Date(), list=[...nights.values()].reverse();
+  const date=selectedMonth, list=[...nights.values()].reverse();
   q('#month').textContent=date.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   const cal=q('.cal');cal.replaceChildren();
   for(const l of 'LMMJVSD')cal.append(el('span',l));
@@ -1513,15 +1548,14 @@ function calendar(){
     };
     cal.append(b);
   }
-  box.replaceChildren(el('p','Raconte ton premier rêve pour le retrouver ici.'));
+  box.replaceChildren(el('p','Aucun rêve ce mois-ci.'));
   const available=cal.querySelectorAll('.has');if(available.length)available[available.length-1].click();
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     cal.querySelectorAll('button').forEach((b,i)=>b.animate([{opacity:0,translate:'0 12px'},{}],{delay:i*16,duration:350,fill:'backwards'}));
 }
 function astro(natal){
   q('#birth').setAttribute('aria-pressed',String(natal));q('#tonight').setAttribute('aria-pressed',String(!natal));
-  q('#astroTitle').textContent=natal?'Mon thème de naissance':'La Lune de cette nuit';
-  q('#astroCopy').textContent=natal?'Ton thème de naissance est une carte du ciel au moment où tu es née. En astrologie, la Lune représente ce qui te rassure.':'Les astres se déplacent. On compare leur position pendant ton rêve à celle de ta naissance. Ce prototype ne calcule pas encore ces positions.';
+  showAstro(natal);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)q('.ring').animate([{scale:.68,opacity:.2},{scale:1,opacity:1}],{duration:720});
 }
 q('#birth').onclick=()=>astro(true);q('#tonight').onclick=()=>astro(false);
@@ -1549,6 +1583,13 @@ function openInside(id){
   interior.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.to===(id==='read'?'journal':id)));
   q('#'+id).scrollTop=0;
   if(id==='journal')calendar();
+  if(id==='review')review();
+  if(id==='me'||id==='journal')storageUI();
+  if(id==='home'){
+    const latest=stored()[0];
+    q('#home .hero p').textContent=latest?.date===new Date().toDateString()?'Ta lecture est dans ton journal.':'Que reste-t-il de ta nuit ?';
+    q('#home .sheet h2').textContent=nightSky().phaseName;
+  }
   if(id==='sky')astro(true);
 }
 let insideCapture=false;
@@ -1568,7 +1609,7 @@ function finishCapture(read){
   insideCapture=false;tell.classList.remove('again');
   show('app-home');
   if(read){
-    const night=readNight(text,'');nights.set(Symbol(),night);displayNight(night);
+    const night=enrich(readNight(text,chosen('emotion')));rememberNight(night);displayNight(night);
   }
 }
 q('#theme').onclick=()=>q('#choices').showModal();
@@ -1579,15 +1620,21 @@ interior.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{
   q('#choices').close();
 });
 
+installRitual();
+query('#readOrSave').onclick=()=>{
+ if(!editingProfile){show('attente');return}
+ editingProfile=false;persist();show('app-home');openInside('sky');
+};
+const returning=restore();
 const look=new URLSearchParams(location.search).get('style');
 const direct=['ambre','rose','lilas'].includes(look);
-setLook(direct?look:'lilas');
-if(new URLSearchParams(location.search).get('apercu')==='accueil')show('app-home');else if(direct)show('recit');
+if(direct||!returning)setLook(direct?look:'lilas');
+if(new URLSearchParams(location.search).get('apercu')==='accueil')show('app-home');else if(direct)show('recit');else if(returning)show('app-home');
 
 /* État initial */
 counter.innerHTML='Écran <b>1 / '+FLOW.length+'</b> · '+NAMES.arrival;
 btnPrev.disabled=true;
-setTimeout(initWheelPositions,80);
+
 </script>
 </body>
 </html>
