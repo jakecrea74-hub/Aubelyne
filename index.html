@@ -565,6 +565,10 @@ body.client #inside{padding:0;overflow:hidden}
 #tell.again #sampleDream{display:none}
 #tell.again .paperTell{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 #stage[data-look=rose]{--ink:#672f43;--night:#672f43;--cream:#fff5ee}
+#stage[data-look=lilas] .scr.arrival,#stage[data-look=lilas] .scr[data-id=bienvenue]{background:linear-gradient(#fff4f1,#eed9f1d9 32%,#e8bada60 56%,#522e5688 77%,#392035eb),var(--photo) center/cover}
+#stage[data-look=lilas] .arrival :is(.title,.kick,.sub),#stage[data-look=lilas] .scr[data-id=bienvenue] :is(#greetTitle,.sub){color:#48283f!important}
+#stage[data-look=lilas] .cta.light,#stage[data-look=lilas] [data-id=bienvenue] .cta{background:linear-gradient(115deg,#fff1ce,#f3c7e4);color:#47223d}
+#stage[data-look=lilas] #traveller:before{background:radial-gradient(ellipse at 30% 10%,#fffc,transparent 27%),radial-gradient(circle,#fffbe9 12%,#ffe4b2 30%,#e8afd1 53%,#fff8 68%);box-shadow:inset 2px 3px 6px white,0 0 42px #e8afd1}
 #stage[data-look=lilas]{--ink:#502e50;--night:#502e50;--cream:#fff7f2}
 #stage[data-look=rose] .scr:not(.app):not(.arrival):not(#tell):not([data-id=bienvenue]){background:linear-gradient(148deg,#fff1d9,#ffd9d1 48%,#fff5ee)}
 #stage[data-look=lilas] .scr:not(.app):not(.arrival):not(#tell):not([data-id=bienvenue]){background:linear-gradient(150deg,#ead8ef,#ffead6 67%,#fff7ed)}
@@ -587,7 +591,7 @@ body.client #inside{padding:0;overflow:hidden}
   <button class="tbtn primary" id="btnRestart" type="button">↺ Recommencer</button>
 </header>
 <main class="stage-wrap">
-<div class="phone"><div class="stage fwd" id="stage">
+<div class="phone"><div class="stage fwd" id="stage" data-look="lilas">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gTrail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F2A950" stop-opacity="0"/><stop offset="100%" stop-color="#FFD98E"/></linearGradient></defs></svg>
 
 <div id="traveller" aria-hidden="true"></div>
@@ -612,7 +616,7 @@ body.client #inside{padding:0;overflow:hidden}
 </section>
 
 <!-- 2 · Raconter son rêve -->
-<section class="scr" data-id="recit" id="tell">
+<section class="scr" data-id="recit" id="tell" data-theme="lilas">
  <div class="dawnPhoto"></div>
  <div class="lookbar">
   <button class="backbtn" data-back aria-label="Retour">‹</button>
@@ -1540,7 +1544,7 @@ interior.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{
 
 const look=new URLSearchParams(location.search).get('style');
 const direct=['ambre','rose','lilas'].includes(look);
-setLook(direct?look:'ambre');
+setLook(direct?look:'lilas');
 if(new URLSearchParams(location.search).get('apercu')==='accueil')show('app-home');else if(direct)show('recit');
 
 /* État initial */
