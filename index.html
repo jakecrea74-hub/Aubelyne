@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
-<title>Oniréa — Prototype onboarding testable</title>
+<title>Aubelyne</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -269,11 +269,19 @@ input,textarea{font:inherit}
 @media (prefers-color-scheme: dark){.plan-close{background:#EDEAF8;color:#141736}}
 .hint{max-width:1060px;margin:0 auto;padding:0 14px 8px;font-size:12px;color:var(--lab-muted);font-weight:600;text-align:center}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ---------- Mode client (défaut) : le vrai site, plein écran ---------- */
+body.client .toolbar,body.client .hint,body.client .plan-overlay{display:none!important}
+body.client .stage-wrap{padding:0}
+body.client .phone{width:100vw;height:100dvh;max-height:none;min-height:0;border-radius:0;padding:0;box-shadow:none;background:none}
+body.client .stage{border-radius:0}
+body.client .island,body.client .status,body.client .homebar{display:none!important}
+body.client .scr{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 </style>
 </head>
-<body>
+<body class="client"><script>if(new URLSearchParams(location.search).has("dev")){document.body.classList.remove("client")}</script>
 <header class="toolbar">
-  <span class="brand"><span class="bdot"></span>Oniréa · prototype</span>
+  <span class="brand"><span class="bdot"></span>Aubelyne · prototype</span>
   <span class="counter" id="counter"></span>
   <button class="tbtn" id="btnPrev" type="button">‹ Précédent</button>
   <button class="tbtn" id="btnNext" type="button">Suivant ›</button>
@@ -367,7 +375,7 @@ input,textarea{font:inherit}
     <div class="stat"><span id="statNum">5</span><small> min</small></div>
     <div class="statline"></div>
     <p class="sub" style="max-width:235px">C'est le temps qu'il faut, en moyenne, pour qu'un rêve s'efface après le réveil.</p>
-    <p class="sub" style="max-width:235px">Le raconter tout de suite, c'est le garder. C'est pour ça qu'Oniréa commence par ton récit — jamais par un formulaire.</p>
+    <p class="sub" style="max-width:235px">Le raconter tout de suite, c'est le garder. C'est pour ça qu'Aubelyne commence par ton récit — jamais par un formulaire.</p>
     <div class="sp"></div>
     <button class="cta" data-go="symboles">Je garde mon rêve</button>
   </div><div class="homebar"></div>
@@ -550,7 +558,7 @@ input,textarea{font:inherit}
   <div class="island"></div><div class="status"><span>7:22</span><i></i></div>
   <button class="backbtn" data-back aria-label="Retour">‹</button>
   <div class="body" style="padding-top:14px">
-    <p class="kick">Oniréa Premium</p>
+    <p class="kick">Aubelyne Premium</p>
     <h3 class="title" style="font-size:20px">Chaque matin, ton rêve lu avec ton ciel.</h3>
     <span class="badge">Essai gratuit · 7 jours</span>
     <div class="plans" data-group>
@@ -586,7 +594,7 @@ input,textarea{font:inherit}
   <div class="body" style="align-items:flex-start;text-align:left;padding-top:56px">
     <h3 class="title" style="font-size:20.5px">Voilà ton message de demain matin.</h3>
     <div class="notif">
-      <div class="notif-head"><span class="lueur small" style="width:20px;height:20px"><span class="halo"></span><span class="core"></span></span>Oniréa<time>à l'instant</time></div>
+      <div class="notif-head"><span class="lueur small" style="width:20px;height:20px"><span class="halo"></span><span class="core"></span></span>Aubelyne<time>à l'instant</time></div>
       <b>Ce matin, ton ciel a quelque chose à te dire.</b>
       <p>Ta Lune en Balance colore ta journée — ouvre pour lire ta lecture.</p>
     </div>
@@ -616,7 +624,7 @@ input,textarea{font:inherit}
     </div>
     <p class="sub" style="font-size:12px">Sans mot de passe. En dix secondes.</p>
     <div class="sp"></div>
-    <button class="link" data-go="arrival">Je découvre Oniréa</button>
+    <button class="link" data-go="arrival">Je découvre Aubelyne</button>
   </div><div class="homebar"></div>
 </section>
 
