@@ -537,6 +537,18 @@ body.client .phone{max-width:510px}
 #tell .cosmos{overflow:clip;overflow-clip-margin:12px}
 #tell[data-theme=lilas] .skytrace ellipse{rx:123px}
 #tell .paperTell textarea{resize:none}
+
+.stage [data-id=symboles] .title{font:400 33px/1.1 Fraunces,Georgia,serif;margin:20px 0 10px}
+.stage [data-id=symboles] .body{font:500 15px/1.4 "DM Sans",sans-serif}
+.stage [data-id=symboles] .body .memoryWords{width:100%;margin:26px auto;min-height:0;align-items:stretch}
+.memoryWords button,#ownFocus,#echoNight{background:#fffcf6b8;border:1px solid #fffaf0;border-radius:22px;padding:15px 19px;font:500 16px/1.36 "DM Sans",sans-serif;width:100%;overflow-wrap:anywhere;box-shadow:0 6px 21px #91562010}
+.memoryWords button{display:flex;align-items:center;text-align:left;gap:14px;transition:background .3s,border-color .3s}
+.memoryWords button:before{content:'';flex:none;width:22px;height:22px;border-radius:50%;border:1px solid #956146;text-align:center}
+.memoryWords button[aria-pressed=true]{background:#ffe5b6;border-color:#976237;animation:pop .38s}
+.memoryWords button[aria-pressed=true]:before{content:'✓';background:#6b3924;color:#fff}
+#ownFocus,#echoNight{margin:10px 0 16px;color:#523024}
+#echoNight p{margin:6px 0;font:italic 20px/1.25 Fraunces,Georgia,serif}
+@media(prefers-reduced-motion:reduce){.memoryWords button[aria-pressed=true]{animation:none}}
 </style>
 </head>
 <body class="client"><script>if(new URLSearchParams(location.search).has("dev")){document.body.classList.remove("client")}</script>
@@ -655,10 +667,15 @@ body.client .phone{max-width:510px}
   <div class="island"></div><div class="status"><span>7:15</span><i></i></div>
   <button class="backbtn" data-back aria-label="Retour">‹</button>
   <div class="body">
-    <p class="kick">Première lecture</p>
-    <h3 class="title">Les mots de ta nuit</h3>
-    <div class="memoryWords"></div><p class="sub">Quels mots te touchent encore, maintenant que tu es réveillée ?</p><div class="sp"></div>
-    <button class="cta" data-go="prenom">Voir avec mon ciel</button>
+    <p class="kick">Ton récit · Facultatif</p>
+    <h3 class="title">Qu’est-ce qui te reste en tête ?</h3>
+    <p class="sub" id="pickHint">Touche un passage de ton rêve pour le retrouver à la fin de ta lecture.</p>
+    <div class="memoryWords" role="group" aria-labelledby="pickHint"></div>
+    <label for="ownFocus">Ou ajoute un détail avec tes mots</label>
+    <input id="ownFocus" maxlength="90" placeholder="Une personne, un geste…" autocomplete="off">
+    <div class="sp"></div>
+    <button class="cta" id="pickNext" data-go="prenom">Passer cette étape</button>
+    <p class="sub">Ensuite, tu pourras renseigner ta date de naissance pour découvrir ton ciel.</p>
   </div><div class="homebar"></div>
 </section>
 
@@ -779,7 +796,7 @@ body.client .phone{max-width:510px}
       <p>En astrologie, la Lune en Balance évoque l’harmonie à deux. Qu’aimerais-tu retrouver de ce calme aujourd’hui ?</p>
     </div>
     <div class="sp"></div>
-    <button class="cta" style="align-self:stretch" data-go="engagement">Garder cette lecture</button>
+    <aside id="echoNight" hidden><b>Le détail que tu as choisi</b><p></p></aside><button class="cta" style="align-self:stretch" data-go="engagement">Garder cette lecture</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -1362,12 +1379,28 @@ function morning(scr){
     document.getElementById('wordUnit').textContent=Number(document.getElementById('statNum').textContent)===1?' mot':' mots';
   }
   if(scr.dataset.id==='symboles'){
-    const words=dreamText.value.match(/[\p{L}]+/gu)||[];
     const box=document.querySelector('.memoryWords');
-    box.replaceChildren();
-    [...new Set(words.filter(w=>w.length>3&&!/^(dans|notre|avec|était|comme|avant|cette|sans|quand|avais|bien|elle|suis|rêvé|pour|nous|préparait|ancienne|sentais)$/i.test(w)))].slice(0,4).forEach(w=>{
-      const tag=document.createElement('span');tag.textContent=w;box.append(tag);
-    });
+    if(box.dataset.last!==dreamText.value){
+      box.dataset.last=dreamText.value;
+      box.replaceChildren();
+      detail.value='';
+      const passages=dreamText.value.split(/[.!?…;,\n]+/u).map(x=>x.trim()).filter(Boolean);
+      [...new Set(passages)].slice(0,4).forEach(words=>{
+        const choice=document.createElement('button');
+        choice.type='button';
+        choice.textContent=words;
+        choice.setAttribute('aria-pressed','false');
+        choice.onclick=()=>{
+          const select=choice.getAttribute('aria-pressed')!=='true';
+          clearPick();detail.value='';
+          choice.setAttribute('aria-pressed',String(select));
+          refreshPick();
+        };
+        box.append(choice);
+      });
+      document.getElementById('pickHint').textContent=passages.length?'Touche un passage de ton rêve pour le retrouver à la fin de ta lecture.':'Si tu veux, ajoute un détail pour le retrouver à la fin de ta lecture.';
+    }
+    refreshPick();
   }
   if(scr.dataset.id==='ciel')document.getElementById('asc').textContent=unknownTime?'Ascendant inconnu':'Ascendant Cancer';
   if(scr.dataset.id==='paywall')renderOffer(0);
@@ -1392,6 +1425,18 @@ document.getElementById('noTimeBtn').addEventListener('click',()=>unknownTime=tr
 document.querySelector('[data-id=heure] .cta').addEventListener('click',()=>unknownTime=false);
 window.addEventListener('resize',()=>{if(current==='arrival'||stage.querySelector('.active .visual'))morning(stage.querySelector('.active'))});
 morning(stage.querySelector('.active'));
+const detail=document.getElementById('ownFocus');
+function clearPick(){
+  document.querySelectorAll('.memoryWords button').forEach(el=>el.setAttribute('aria-pressed','false'));
+}
+function refreshPick(){
+  const selected=detail.value.trim()||document.querySelector('.memoryWords [aria-pressed=true]')?.textContent||'';
+  document.getElementById('pickNext').textContent=selected?'Garder ce passage et continuer':'Passer cette étape';
+  const echo=document.getElementById('echoNight');
+  echo.hidden=!selected;
+  echo.querySelector('p').textContent=selected;
+}
+detail.oninput=()=>{clearPick();refreshPick()};
 const look=new URLSearchParams(location.search).get('style');
 const direct=['ambre','rose','lilas'].includes(look);
 setLook(direct?look:'ambre');
