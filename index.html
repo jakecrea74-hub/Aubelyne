@@ -277,6 +277,74 @@ body.client .phone{width:100vw;height:100dvh;max-height:none;min-height:0;border
 body.client .stage{border-radius:0}
 body.client .island,body.client .status,body.client .homebar{display:none!important}
 body.client .scr{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+
+/* ---------- Intérieur de l'app (post-onboarding) ---------- */
+.scr.app{padding:0;text-align:left;overflow-y:auto;overflow-x:hidden}
+.app-hero{position:relative;height:300px;flex:none;background:linear-gradient(180deg,#262B5E 0%,#7A5C8F 34%,#E8977A 62%,#FFD98E 100%);overflow:hidden}
+.app-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.app-hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,54,.18),rgba(20,23,54,0) 40%,rgba(255,251,241,.0) 70%,var(--cream) 100%)}
+.app-hero .lueur{position:absolute;top:64px;right:26px;width:34px;height:34px}
+.app-sheet{position:relative;margin-top:-46px;background:var(--cream);border-radius:30px 30px 0 0;padding:20px 22px 110px;flex:1}
+.app-pad{padding:20px 22px 110px}
+.app-kick{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B4762A}
+.app-h{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.16;margin:6px 0 4px}
+.app-sub{font-size:14px;color:var(--muted);line-height:1.45;margin:0}
+.phrase{display:flex;gap:12px;background:#FFF;border:1px solid var(--line);border-radius:20px;padding:15px 16px;margin-top:16px;box-shadow:0 10px 24px -18px rgba(20,23,54,.35)}
+.phrase .lueur{flex:none;width:26px;height:26px;margin-top:2px}
+.phrase p{margin:0;font-size:14.5px;line-height:1.5;font-weight:600}
+.skycard2{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#1B1E42,#2C3170);color:#F5F3FF;border-radius:20px;padding:15px 16px;margin-top:12px}
+.skycard2 b{font-size:14.5px;display:block}
+.skycard2 small{color:#B9BDE0;font-size:12.5px}
+.skycard2 .moon{margin-left:auto;font-size:12px;font-weight:800;background:rgba(255,217,142,.16);color:var(--warm-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.cta-sun{background:linear-gradient(120deg,#FFC65C,#F2A950);color:#3A2703;border:none;width:100%;min-height:56px;border-radius:999px;font-size:16px;font-weight:800;margin-top:16px;box-shadow:0 14px 28px -12px rgba(242,169,80,.65);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.cta-sun:active{transform:scale(.97)}
+.weekdots{display:flex;justify-content:space-between;margin-top:18px;padding:0 2px}
+.weekdots .wd{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--muted)}
+.weekdots .wd i{width:11px;height:11px;border-radius:50%;background:rgba(20,23,54,.12)}
+.weekdots .wd.on i{background:radial-gradient(circle at 35% 35%,#FFF3D6,#F2A950);box-shadow:0 0 8px 2px rgba(255,180,90,.5)}
+.weekdots .wd.today{color:var(--ink)}
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#FFF;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chip.on{background:var(--night);color:#FFF;border-color:var(--night)}
+.dreamcard{display:block;width:100%;text-align:left;background:#FFF;border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;box-shadow:0 10px 22px -20px rgba(20,23,54,.4);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.dreamcard:active{transform:scale(.98)}
+.dreamcard .dc-top{display:flex;align-items:baseline;gap:8px}
+.dreamcard .dc-date{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#B4762A}
+.dreamcard .dc-time{margin-left:auto;font-size:12px;color:var(--muted);font-weight:700}
+.dreamcard b{font-size:16px;display:block;margin-top:5px;letter-spacing:-.01em}
+.dreamcard p{margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.syms{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sym{font-size:11.5px;font-weight:700;background:var(--accent-soft);color:var(--accent);padding:5px 9px;border-radius:999px}
+.sym.warm{background:#FFF1DC;color:#9A6214}
+.letter{background:#FFF;border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:14px}
+.letter p{font-size:15px;line-height:1.65;margin:0 0 12px}
+.letter p:last-child{margin-bottom:0}
+.memory{background:#FFF7E8;border:1px solid #F3DFBB;border-radius:20px;padding:15px 16px;margin-top:12px;font-size:14px;line-height:1.55}
+.memory b{color:#9A6214}
+.placecard{display:flex;gap:12px;margin-top:12px}
+.place{flex:1;background:#FFF;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center}
+.place .pl-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.place .pl-v{font-size:17px;font-weight:800;margin-top:4px}
+.place .pl-s{font-size:12px;color:var(--muted);margin-top:2px}
+.rowcard{display:flex;align-items:center;gap:12px;background:#FFF;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;width:100%;text-align:left}
+.rowcard b{font-size:14.5px;display:block}
+.rowcard small{font-size:12.5px;color:var(--muted)}
+.rowcard .chev{margin-left:auto;color:var(--muted);font-weight:800}
+.subcard{background:linear-gradient(120deg,#1B1E42,#2C3170);color:#F5F3FF;border-radius:22px;padding:18px;margin-top:14px}
+.subcard b{font-size:16px}
+.subcard p{margin:6px 0 0;font-size:13.5px;color:#C9CDEA;line-height:1.5}
+.subcard .price{font-size:26px;font-weight:800;color:#FFF;margin-top:8px}
+.ghostbtn{width:100%;min-height:50px;border-radius:999px;border:1px solid var(--line);background:#FFF;font-weight:800;font-size:14.5px;margin-top:12px}
+.tabbar{position:absolute;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:none;align-items:flex-end;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:8px 10px 6px;box-shadow:0 18px 34px -18px rgba(20,23,54,.45)}
+.tabbar.on{display:flex}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--muted);padding:6px 0 4px;border-radius:18px}
+.tab .tdot{width:7px;height:7px;border-radius:50%;background:transparent}
+.tab.on{color:var(--ink)}
+.tab.on .tdot{background:radial-gradient(circle at 35% 35%,#FFF3D6,#F2A950);box-shadow:0 0 7px 2px rgba(255,180,90,.55)}
+.tab-center{flex:none;width:58px;height:58px;margin:-24px 4px 0;border-radius:50%;background:linear-gradient(135deg,#FFC65C,#F2A950);box-shadow:0 12px 22px -8px rgba(242,169,80,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3A2703;font-size:9.5px;font-weight:800;gap:1px;transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.tab-center:active{transform:scale(.93)}
+.tab-center .plus{font-size:21px;line-height:1;font-weight:800}
+.app textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:20px;background:#FFF;padding:15px;font-size:15px;line-height:1.55;resize:none;color:var(--ink)}
 </style>
 </head>
 <body class="client"><script>if(new URLSearchParams(location.search).has("dev")){document.body.classList.remove("client")}</script>
@@ -583,7 +651,7 @@ body.client .scr{padding-top:calc(14px + env(safe-area-inset-top,0px))}
     <p class="sub" style="color:rgba(255,246,232,.85)">Ton essai commence. Ta première page est déjà écrite.</p>
     <div class="card" style="margin-top:20px"><span style="font-size:13.5px;font-weight:700">Cette nuit — la maison, l'eau, la porte</span><small style="margin-left:auto">7 h 12</small></div>
     <div class="sp"></div>
-    <button class="cta" data-go="quotidien">Voir mon journal</button>
+    <button class="cta" data-go="app-home">Entrer dans Aubelyne</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -605,8 +673,149 @@ body.client .scr{padding-top:calc(14px + env(safe-area-inset-top,0px))}
       <div class="stepr"><b>3</b><span>Ajouter — le widget suit la notification</span></div>
     </div>
     <div class="sp"></div>
-    <button class="cta" id="endRestart" style="align-self:stretch">Recommencer le parcours</button>
+    <button class="cta" data-go="app-home" style="align-self:stretch">Entrer dans l'app</button>
+    <button class="cta" id="endRestart" style="align-self:stretch;margin-top:10px;background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none">Recommencer le parcours</button>
   </div><div class="homebar"></div>
+</section>
+
+
+<!-- ===== Intérieur de l'app ===== -->
+<section class="scr app" data-id="app-home">
+  <div class="app-hero">
+    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"/>
+    <div class="veil"></div>
+    <span class="lueur"><span class="halo"></span><span class="core"></span></span>
+  </div>
+  <div class="app-sheet">
+    <p class="app-kick">Mardi 22 décembre · Ton matin</p>
+    <h3 class="app-h" id="appGreet">Bonjour, Sandrine.</h3>
+    <p class="app-sub">La nuit t'a laissé quelque chose. On le lit ensemble, avant qu'il s'efface.</p>
+    <div class="phrase"><span class="lueur"><span class="halo"></span><span class="core"></span></span><p>Troisième nuit que l'eau revient dans tes rêves. Ce n'est plus un hasard — ce soir, on suit ce fil.</p></div>
+    <div class="skycard2"><span><b>Le ciel de cette nuit</b><small>Lune en Cancer · les rêves de famille et de maison remontent</small></span><span class="moon">Lune croissante</span></div>
+    <button class="cta-sun" data-go="app-recit">Raconter mon rêve</button>
+    <div class="weekdots">
+      <span class="wd on">Lun<i></i></span><span class="wd on today">Mar<i></i></span><span class="wd">Mer<i></i></span><span class="wd on">Jeu<i></i></span><span class="wd">Ven<i></i></span><span class="wd on">Sam<i></i></span><span class="wd">Dim<i></i></span>
+    </div>
+    <button class="dreamcard" data-go="app-lecture">
+      <span class="dc-top"><span class="dc-date">Cette nuit</span><span class="dc-time">7 h 12</span></span>
+      <b>La maison, l'eau, la porte ouverte</b>
+      <p>Tu étais dans la maison de ton enfance. L'eau montait doucement, sans peur — et cette fois, la porte était ouverte.</p>
+      <span class="syms"><span class="sym warm">Maison</span><span class="sym warm">Eau</span><span class="sym">Porte</span></span>
+    </button>
+  </div>
+</section>
+
+<section class="scr app" data-id="app-recit">
+  <div class="app-pad">
+    <p class="app-kick">Ce matin · Nouveau rêve</p>
+    <h3 class="app-h">Raconte-moi ta nuit.</h3>
+    <p class="app-sub">Comme ça vient, sans ordre. Les détails comptent plus que la logique.</p>
+    <div style="margin-top:16px"><textarea id="appDreamText" placeholder="Cette nuit, j'ai rêvé que…"></textarea></div>
+    <button class="ghostbtn" id="appDictBtn" type="button">Dicter plutôt qu'écrire</button>
+    <p class="app-kick" style="margin-top:20px">Comment tu te sens, là, maintenant ?</p>
+    <div class="chips" data-group>
+      <button class="chip" aria-pressed="false">Bouleversée</button>
+      <button class="chip" aria-pressed="false">Un pincement</button>
+      <button class="chip" aria-pressed="false">Apaisée</button>
+      <button class="chip" aria-pressed="false">Troublée</button>
+    </div>
+    <button class="cta-sun" data-go="app-lecture">Lire mon rêve</button>
+    <p class="app-sub" style="text-align:center;margin-top:12px;font-size:12.5px">Ton récit est sauvegardé au fil des mots.</p>
+  </div>
+</section>
+
+<section class="scr app" data-id="app-journal">
+  <div class="app-pad">
+    <p class="app-kick">Ton histoire</p>
+    <h3 class="app-h">Journal</h3>
+    <div class="weekdots" style="margin-top:10px">
+      <span class="wd on">1<i></i></span><span class="wd">2<i></i></span><span class="wd on">3<i></i></span><span class="wd on">4<i></i></span><span class="wd">5<i></i></span><span class="wd on">6<i></i></span><span class="wd">7<i></i></span>
+      <span class="wd on">8<i></i></span><span class="wd">9<i></i></span><span class="wd on">10<i></i></span><span class="wd">11<i></i></span><span class="wd on">12<i></i></span><span class="wd">13<i></i></span><span class="wd on">14<i></i></span>
+    </div>
+    <div class="chips" data-group>
+      <button class="chip on" aria-pressed="true">Tous</button>
+      <button class="chip" aria-pressed="false">Par personne</button>
+      <button class="chip" aria-pressed="false">Symboles récurrents</button>
+    </div>
+    <button class="dreamcard" data-go="app-lecture">
+      <span class="dc-top"><span class="dc-date">Cette nuit</span><span class="dc-time">7 h 12</span></span>
+      <b>La maison, l'eau, la porte ouverte</b>
+      <p>La maison de ton enfance, l'eau qui monte sans peur, la porte enfin ouverte.</p>
+      <span class="syms"><span class="sym warm">Maison</span><span class="sym warm">Eau</span><span class="sym">Porte</span></span>
+    </button>
+    <button class="dreamcard" data-go="app-lecture">
+      <span class="dc-top"><span class="dc-date">14 décembre</span><span class="dc-time">6 h 48</span></span>
+      <b>Il était là, sans un mot</b>
+      <p>Il te regardait depuis l'autre bout de la table. Tu voulais parler, rien ne sortait.</p>
+      <span class="syms"><span class="sym warm">Lui</span><span class="sym">Silence</span><span class="sym">Table</span></span>
+    </button>
+    <button class="dreamcard" data-go="app-lecture">
+      <span class="dc-top"><span class="dc-date">3 décembre</span><span class="dc-time">7 h 05</span></span>
+      <b>La mer qui entre dans la cuisine</b>
+      <p>L'eau arrivait par vagues lentes. Tu rangeais les verres comme si de rien n'était.</p>
+      <span class="syms"><span class="sym warm">Eau</span><span class="sym">Cuisine</span><span class="sym">Calme</span></span>
+    </button>
+    <button class="dreamcard" data-go="app-lecture">
+      <span class="dc-top"><span class="dc-date">21 novembre</span><span class="dc-time">6 h 31</span></span>
+      <b>La porte fermée à clé</b>
+      <p>Tu savais qu'il y avait quelqu'un derrière. Tu as frappé longtemps.</p>
+      <span class="syms"><span class="sym">Porte</span><span class="sym warm">Lui</span><span class="sym">Attente</span></span>
+    </button>
+  </div>
+</section>
+
+<section class="scr app" data-id="app-lecture">
+  <div class="app-pad">
+    <p class="app-kick">Cette nuit · Ta lecture</p>
+    <h3 class="app-h">La maison, l'eau, la porte ouverte</h3>
+    <p class="app-sub">Rêvé à 7 h 12 · Lune en Cancer, ton signe d'eau à toi.</p>
+    <div class="letter">
+      <p>Ce rêve ne parle pas d'une maison. Il parle de toi, à l'endroit exact où tu as grandi — et de ce qui, en toi, est en train de changer de niveau.</p>
+      <p>L'eau monte, mais elle ne te fait pas peur. Dans tes rêves de décembre, elle entrait comme une menace. Cette nuit, tu la regardes monter calmement : ce qui te débordait commence à devenir ton élément.</p>
+      <p>Et la porte — tu la connais, cette porte. En novembre, elle était fermée à clé et tu frappais. Cette nuit, elle est ouverte. Quelque chose que tu retenais depuis longtemps est prêt à être traversé.</p>
+    </div>
+    <div class="memory"><b>Ta mémoire de rêves :</b> c'est la troisième fois que l'eau revient, et la première fois que la porte s'ouvre. Aubelyne s'en souvient, même quand toi tu oublies.</div>
+    <div class="skycard2"><span><b>Le repère de ton ciel</b><small>Ta Lune en Balance cherche l'apaisement — ce rêve va dans son sens.</small></span><span class="moon">Lune · Balance</span></div>
+    <button class="ghostbtn" data-go="app-journal">Retour au journal</button>
+  </div>
+</section>
+
+<section class="scr app" data-id="app-ciel">
+  <div class="app-pad">
+    <p class="app-kick">Ton ciel de naissance</p>
+    <h3 class="app-h">Le ciel qui te lit</h3>
+    <p class="app-sub">Composé à ta naissance — il colore chacune de tes lectures.</p>
+    <div class="placecard">
+      <div class="place"><div class="pl-k">Soleil</div><div class="pl-v">Bélier</div><div class="pl-s">ton élan</div></div>
+      <div class="place"><div class="pl-k">Lune</div><div class="pl-v">Balance</div><div class="pl-s">tes nuits</div></div>
+      <div class="place"><div class="pl-k">Ascendant</div><div class="pl-v">Cancer</div><div class="pl-s">ton seuil</div></div>
+    </div>
+    <p class="app-kick" style="margin-top:22px">Cette semaine dans ton ciel</p>
+    <div class="rowcard"><span><b>Lune en Cancer — cette nuit</b><small>Les rêves de maison et de famille remontent.</small></span><span class="chev">›</span></div>
+    <div class="rowcard"><span><b>Vénus entre en Poissons — jeudi</b><small>Les personnes du passé reviennent souvent en rêve.</small></span><span class="chev">›</span></div>
+    <div class="rowcard"><span><b>Pleine lune — dimanche</b><small>Rêves plus vifs, réveils plus nets : raconte tout.</small></span><span class="chev">›</span></div>
+    <div class="memory"><b>Le lien avec tes rêves :</b> tes nuits d'eau reviennent presque toujours quand la Lune traverse un signe d'eau. La prochaine fenêtre : jeudi.</div>
+  </div>
+</section>
+
+<section class="scr app" data-id="app-moi">
+  <div class="app-pad">
+    <p class="app-kick">Ton espace</p>
+    <h3 class="app-h" id="appMoiName">Sandrine</h3>
+    <p class="app-sub">Née le 14 avril 1984 · Soleil Bélier, Lune Balance, Ascendant Cancer</p>
+    <p class="app-kick" style="margin-top:22px">Ton rituel</p>
+    <div class="rowcard"><span><b>Heure de réveil</b><small>Ta lecture t'attend à cette heure-là.</small></span><span class="chev">7 h 00 ›</span></div>
+    <div class="rowcard"><span><b>Message du matin</b><small>Une phrase de Lueur, chaque matin.</small></span><span class="chev">Activé ›</span></div>
+    <div class="rowcard"><span><b>Télécharger l'application</b><small>Icône sur ton écran d'accueil, widget du matin.</small></span><span class="chev">›</span></div>
+    <div class="subcard">
+      <b>Aubelyne Premium</b>
+      <p>Essai gratuit jusqu'au 29 décembre. Ensuite :</p>
+      <div class="price">9,99 €<span style="font-size:14px;font-weight:700;color:#C9CDEA"> / mois</span></div>
+      <p>Renouvellement automatique, même prix, sans surprise. Tu peux résilier à tout moment — en trois clics, juste en dessous.</p>
+    </div>
+    <button class="ghostbtn" id="cancelBtn" type="button">Résilier en 3 clics</button>
+    <p class="app-sub" style="text-align:center;margin-top:14px;font-size:12.5px">Aucun prélèvement caché. Jamais.</p>
+  </div>
 </section>
 
 <!-- Hors parcours · Se connecter -->
@@ -628,6 +837,14 @@ body.client .scr{padding-top:calc(14px + env(safe-area-inset-top,0px))}
   </div><div class="homebar"></div>
 </section>
 
+
+<div class="tabbar" id="tabbar">
+  <button class="tab" data-go="app-home" data-tab="app-home"><span class="tdot"></span>Ce matin</button>
+  <button class="tab" data-go="app-journal" data-tab="app-journal"><span class="tdot"></span>Journal</button>
+  <button class="tab-center" data-go="app-recit" aria-label="Raconter mon rêve"><span class="plus">+</span>Raconter</button>
+  <button class="tab" data-go="app-ciel" data-tab="app-ciel"><span class="tdot"></span>Ciel</button>
+  <button class="tab" data-go="app-moi" data-tab="app-moi"><span class="tdot"></span>Moi</button>
+</div>
 <div class="toast" id="toast" role="status"></div>
 </div></div>
 </main>
@@ -643,7 +860,7 @@ body.client .scr{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 </div>
 <script>
 var FLOW=['arrival','recit','emotion','domaine','preuve','symboles','prenom','date','heure','lieu','ciel','attente','lecture','engagement','compte','paywall','bienvenue','quotidien'];
-var NAMES={arrival:'Arrivée',recit:'Raconter son rêve',emotion:"L'émotion au réveil",domaine:'Le domaine',preuve:'La preuve',symboles:'Premiers symboles',prenom:'Le prénom',date:'La date',heure:"L'heure",lieu:'Le lieu',ciel:'Ton ciel de naissance',attente:"L'attente",lecture:"L'interprétation",engagement:"L'engagement",compte:'Sauvegarder ma lecture',paywall:'Le paywall',bienvenue:'Bienvenue',quotidien:'Au quotidien',login:'Se connecter'};
+var NAMES={arrival:'Arrivée',recit:'Raconter son rêve',emotion:"L'émotion au réveil",domaine:'Le domaine',preuve:'La preuve',symboles:'Premiers symboles',prenom:'Le prénom',date:'La date',heure:"L'heure",lieu:'Le lieu',ciel:'Ton ciel de naissance',attente:"L'attente",lecture:"L'interprétation",engagement:"L'engagement",compte:'Sauvegarder ma lecture',paywall:'Le paywall',bienvenue:'Bienvenue',quotidien:'Au quotidien',login:'Se connecter','app-home':'App · Ce matin','app-recit':'App · Raconter','app-journal':'App · Journal','app-lecture':'App · Lecture','app-ciel':'App · Ciel','app-moi':'App · Moi'};
 var stage=document.getElementById('stage');
 var counter=document.getElementById('counter');
 var btnPrev=document.getElementById('btnPrev'),btnNext=document.getElementById('btnNext');
@@ -683,6 +900,17 @@ function show(id,dir){
   else{counter.innerHTML='<b>Hors parcours</b> · '+NAMES[id];}
   btnPrev.disabled=(id==='arrival');
   btnNext.disabled=(id==='quotidien');
+
+  var tb=document.getElementById('tabbar');
+  var isApp=id.indexOf('app-')===0;
+  tb.classList.toggle('on',isApp);
+  var tabFor={'app-lecture':'app-journal','app-recit':'app-recit'}[id]||id;
+  tb.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-tab')===tabFor);});
+  if(id==='app-home'||id==='app-moi'){
+    var n=(document.getElementById('nameInput').value||'').trim()||'Sandrine';
+    var g1=document.getElementById('appGreet');if(g1)g1.textContent='Bonjour, '+n+'.';
+    var g2=document.getElementById('appMoiName');if(g2)g2.textContent=n;
+  }
   if(id==='attente')startAttente();
   if(id==='preuve')countUp();
   if(id==='bienvenue')setGreeting();
@@ -715,12 +943,26 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowLeft')goPrev();
 });
 
+
+var adb=document.getElementById('appDictBtn');
+if(adb)adb.addEventListener('click',function(){
+  adb.textContent='Écoute en cours…';
+  setTimeout(function(){
+    adb.textContent='Dicter plutôt qu\u2019écrire';
+    var t=document.getElementById('appDreamText');
+    if(t&&t.value.indexOf('porte')===-1)t.value=(t.value?t.value+' ':'')+'Il y avait une porte, et cette fois elle était ouverte.';
+    toast('Phrase ajoutée à ton récit');
+  },2200);
+});
+var cnb=document.getElementById('cancelBtn');
+if(cnb)cnb.addEventListener('click',function(){toast('Parcours de résiliation : 3 clics, sans rétention');});
+
 /* Groupes d'options / plans : sélection unique */
 document.querySelectorAll('[data-group]').forEach(function(g){
   g.addEventListener('click',function(e){
-    var c=e.target.closest('.opt,.plan');
+    var c=e.target.closest('.opt,.plan,.chip');
     if(!c||!g.contains(c))return;
-    g.querySelectorAll('.opt,.plan').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    g.querySelectorAll('.opt,.plan,.chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
     c.setAttribute('aria-pressed','true');
   });
 });
@@ -740,7 +982,7 @@ document.getElementById('mailBtn').addEventListener('click',function(){
 });
 document.getElementById('loginGoogle').addEventListener('click',function(){
   this.textContent='Connexion…';var b=this;
-  setTimeout(function(){b.textContent='Continuer avec Google';toast('Connexion simulée — bon retour');show('quotidien','fwd');},700);
+  setTimeout(function(){b.textContent='Continuer avec Google';toast('Connexion simulée — bon retour');show('app-home','fwd');},700);
 });
 document.getElementById('loginMail').addEventListener('click',function(){
   this.textContent='Lien envoyé — vérifie ta boîte mail';this.classList.add('ok');
