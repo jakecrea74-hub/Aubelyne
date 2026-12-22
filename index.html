@@ -821,7 +821,7 @@ body.client #inside{padding:0;overflow:hidden}
     <h3 class="title"></h3>
     <div class="lecture"></div>
     <div class="sp"></div>
-    <aside id="echoNight" hidden><b>Le détail que tu as choisi</b><p></p></aside><button class="cta" style="align-self:stretch" data-go="engagement">Garder cette lecture</button>
+    <aside id="echoNight" hidden><b>Le détail que tu as choisi</b><p></p></aside><button class="cta" style="align-self:stretch" data-go="engagement">Garder dans mon journal</button>
   </div><div class="homebar"></div>
 </section>
 
@@ -975,7 +975,15 @@ section{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 #done{display:block;margin:auto;padding:16px}
 #land,#wash,.sheet,.cta{transition:background-color .65s,color .65s}
 @media(max-height:660px){.hero h1{font-size:29px;margin:6px 0}.hero{top:12%}.home #orb{top:41%;width:68px}.sheet{padding-bottom:calc(87px + env(safe-area-inset-bottom))}#home .lower button{padding:3px 0}.sheet .cta{height:48px}}
-</style><main class="home"><div id="land"></div><div id="wash"></div>
+#sky .orbitFrame{position:relative;width:min(61vw,28dvh,260px);aspect-ratio:1;margin:24px auto 28px}
+#sky .orbitFrame .ring{inset:0;width:100%;height:100%;translate:none}
+#sky .orbitFrame #orb{top:50%;left:50%;width:44%;transition:none;pointer-events:none}
+#sky .paper{margin-top:0}
+#sky .top{margin-top:calc(76px + env(safe-area-inset-top))}
+#sky .top h1{margin-bottom:0}
+@media(max-height:700px){#sky .orbitFrame{width:min(54vw,24dvh);margin:18px auto 22px}}
+</style>
+<main class="home"><div id="land"></div><div id="wash"></div>
 <header><button id="theme" aria-label="Changer d’ambiance">AUBELYNE ⌄</button><button class="round glass" id="back"></button></header>
 <div id="orb"><b></b></div>
 <section id="home"><div class="hero"><small id="dateNow"></small><h1>Bonjour<i id="first"></i></h1><p>Que reste-t-il de ta nuit ?</p></div>
@@ -983,7 +991,7 @@ section{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 <div class="sheet"><h2>Ton rêve de cette nuit</h2><button class="cta" data-to="voice"><u data-i="mic"></u>Raconter mon rêve<u data-i="arrow"></u></button><div class="row lower"><button id="pen">Je préfère écrire</button><button data-to="journal">Ouvrir mon journal ↗</button></div></div></section>
 <section id="journal"><div class="top"><small>Mon journal</small><h1 id="month"></h1><div class="cal"></div><div id="entries"></div><p class="note">Les rêves de cette visite s’effacent au rechargement.</p></div></section>
 <section id="read"><div class="top"><small id="labelRead"></small><h1 id="readTitle"></h1><div id="readBody" class="paper"></div><button class="pill" data-to="journal">← Mon journal</button></div></section>
-<section id="sky"><div class="top center"><small>Astrologie · Exemple</small><h1>Les <i>astres</i></h1></div><aside class="ring"></aside><div class="paper"><div class="row"><button id="birth" class="pill">À ma naissance</button><button id="tonight" class="pill">Cette nuit</button></div><h2 id="astroTitle"></h2><p id="astroCopy"></p><button class="pill" data-to="journal">Mes rêves →</button></div></section>
+<section id="sky"><div class="top center"><small>Astrologie · Exemple</small><h1>Les <i>astres</i></h1></div><div class="orbitFrame" aria-hidden="true"><aside class="ring"></aside></div><div class="paper"><div class="row"><button id="birth" class="pill">À ma naissance</button><button id="tonight" class="pill">Cette nuit</button></div><h2 id="astroTitle"></h2><p id="astroCopy"></p><button class="pill" data-to="journal">Mes rêves →</button></div></section>
 <section id="me"><div class="top"><small>Mon espace · Démonstration</small><h1 id="meName"></h1><div class="paper"><h2>Mon rituel</h2><label>Rappel du matin <input type="time" value="07:30"></label></div><div class="paper"><small>Aubelyne Premium</small><h2>9,99 € par mois</h2><button class="pill" id="cancel">Mon abonnement</button><p id="notice"></p></div></div></section>
 <nav></nav><dialog id="choices"><h2>Choisis ton ambiance</h2><button class="pill" data-tone="ambre">Ambre</button> <button class="pill" data-tone="rose">Rosée</button> <button class="pill" data-tone="lilas">Lilas</button><button id="done">Fermer</button></dialog></main>
 </template>
@@ -1371,7 +1379,6 @@ function refreshPick(){
 }
 detail.oninput=()=>{clearPick();refreshPick()};
 // Les récits restent en mémoire uniquement, pendant la visite.
-const lunarPrompt='Dans la symbolique astrologique, la Lune évoque les besoins affectifs. De quoi aurais-tu eu besoin à ce moment-là ?';
 const nights=new Map();
 const query=selector=>document.querySelector(selector);
 const pageOf=id=>query('[data-id="'+id+'"]');
@@ -1384,36 +1391,63 @@ function chosen(id){
 }
 function readNight(text,feeling,detail='',area=''){
   const quote=detail||text;
-  const story=text+' '+detail;
-  const short=quote.length>54?quote.slice(0,51).trimEnd()+'…':quote;
-  const friend=/\b(?:copine|copain|ami|amie|amies|amis)\b/i.test(story);
-  const betrayal=/tromp(?:ait|ais|ent|er|é|ée|e\b)|infid[ée]|trahi/i.test(text);
-  const former=/\bex\b/i.test(text);
-  const title=text===example?'Un café avec Thomas':betrayal&&former?'Le doute autour de ton ex':betrayal?'Une question de confiance':former?'Le retour de ton ex':short;
-  let opening='Quel moment de cette scène aimerais-tu revoir pour mieux comprendre ce que tu as ressenti ?';
-  if(text===example)opening='Dans ton récit, Thomas prépare le café. Est-ce sa présence ou la simplicité de ce matin à deux qui te touche encore ?';
-  else if(betrayal&&former)opening='Dans ton rêve, la possibilité que ton ex t’ait trompée te ramène à la question de la confiance. En te réveillant, est-ce le geste lui-même qui t’a fait mal, ou l’idée d’avoir pu lui faire confiance sans tout savoir ? Ce rêve ne permet pas de savoir ce qui s’est réellement passé.';
-  else if(betrayal)opening=friend?'Quand la trahison touche aussi une amitié dans un rêve, deux liens peuvent sembler fragiles à la fois. Lequel t’a le plus remuée au réveil ? Ce rêve ne prouve rien sur ce qui se passe dans ta vie.':'Une scène de trahison peut laisser un doute au réveil. Ce rêve ne prouve rien sur ce qui se passe dans ta vie. Qu’est-ce qui a été le plus difficile dans cette scène ?';
-  else if(/décéd|disparu|\bmort[e]?\b|deuil/i.test(story))opening='Un souvenir peut être très présent au réveil. S’il y a un geste ou une phrase que tu veux garder de cette nuit, lequel choisirais-tu ?';
-  else if(/\bex\b/i.test(story))opening='Retrouver ton ex en rêve peut réveiller un souvenir précis. Est-ce la personne qui te touche aujourd’hui ou un moment de votre histoire ?';
-  else if(friend)opening='Dans cette amitié, quel détail du rêve te semble familier ? Qu’est-ce qui t’a surprise ?';
-  else if(/\bmaman\b|mère|père|\bpapa\b/i.test(story))opening='Dans cette scène familiale, reconnais-tu une façon de parler ou un geste qui t’est particulièrement familier ?';
-  else if(/\bmer\b|plage|\beau\b/i.test(story))opening='Quand tu repenses à l’eau de ton rêve, as-tu plutôt envie de t’en approcher ou de prendre de la distance ?';
-  const reflection={'Apaisée':'Qu’est-ce qui t’a donné ce sentiment de calme ?','Troublée':'Quel détail te trouble encore maintenant ?','Un pincement':'Ce pincement est-il venu pendant le rêve ou au moment de te réveiller ?','Bouleversée':'Tu peux prendre le temps de laisser retomber l’émotion avant d’y revenir.'}[feeling];
-  return {date:new Date().toDateString(),text,title,detail,feeling,area,opening,reflection,stamp:new Date().toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
+  const story=text.trim().toLowerCase().replace(/’/g,"'");
+  const short=quote.length>54?quote.slice(0,51).replace(/\s+\S*$/,'')+'…':quote;
+  const former=/\bex\b/.test(story);
+  const betrayal=/\b(?:me |te |le |la |nous |vous |m'a |m'avait |m'ont |m'aurait )tromp(?:ait|ais|ent|er|é|ée|e)\b|infid[ée]|trahi/.test(story)&&!/(?:je me|je m'étais) tromp/.test(story);
+  const pet=story.match(/\b(mon chaton|mon chat|ma chatte|mon chien|ma chienne|mon chiot|mon lapin|mon animal)\b/);
+  const loss=/\b(?:mort|morte|mourait|mourir|meurt|décédée?|décès|deuil)\b/u.test(story);
+  const absent=/disparu|introuvable|perdu|ne (?:le |la )?retrouvais plus/.test(story);
+  const family=story.match(/(?:^|\s)(maman|papa|ma mère|mon père|ma grand-mère|mon grand-père|ma sœur|mon frère)(?=\s|[.,!?]|$)/);
+  let title=short,opening,astro='En astrologie, la Lune représente ce qui nous rassure. Une façon de relire ce rêve est de repérer le moment où tu t’es sentie en sécurité ou, au contraire, inquiète.';
+  let reflection={'Apaisée':'Tu peux garder de ce rêve le moment qui t’a fait du bien.','Troublée':'Tu peux être encore sous le coup de la scène, même si tu sais que tu rêvais.','Un pincement':'Ce petit pincement au réveil peut venir du contraste entre le rêve et la réalité.','Bouleversée':'Si la scène te bouleverse encore, tu peux y revenir plus tard.'}[feeling];
+  if(text===example){
+    title='Un café avec Thomas';
+    opening='Ce qui t’a fait du bien, c’est peut-être de retrouver une habitude toute simple. Pendant un instant, vous étiez à nouveau deux dans cette cuisine.';
+    astro='En astrologie, la Lune est associée au foyer. Ici, c’est un geste familier qui pourrait te rappeler ce que tu aimais dans vos matins à deux.';
+  }else if(pet&&(loss||absent)){
+    const animal=pet[0].replace(/^mon /,'ton ').replace(/^ma /,'ta ');
+    const subject=animal[0].toUpperCase()+animal.slice(1);
+    const gone=/depuis (?:longtemps|\d+ |un an|des années)|dans la vraie vie|en réalité/.test(story)&&loss;
+    title=subject+' dans ton rêve';
+    opening=gone?'Si tu as déjà perdu '+animal+', ce rêve a peut-être fait revenir le manque que tu ressens dans les petits moments du quotidien.':'Ce rêve peut refléter ta peur de perdre '+animal+'. Il ne veut pas dire que ça va arriver.';
+    if(!gone&&feeling!=='Apaisée'){
+      reflection=feeling==='Un pincement'?'Quand on partage son quotidien avec un animal, imaginer la maison sans lui peut suffire à donner ce petit pincement au cœur.':'On s’habitue à une présence, à un bruit de pas, à un petit rituel. Imaginer soudain que tout ça pourrait manquer peut faire mal, même au réveil.';
+    }
+    astro='En astrologie, la Lune est associée au foyer. Dans ce rêve, cette idée peut t’aider à voir à quel point la présence de '+animal+' compte dans ta vie de tous les jours.';
+  }else if(betrayal){
+    title=former?'Le doute autour de ton ex':'Une question de confiance';
+    opening=former?'Revoir ton ex dans cette scène peut réveiller une peur qui te touche encore aujourd’hui, celle d’avoir fait confiance et de t’être trompée. Ce rêve ne prouve pas que ton ex t’a été infidèle.':'Ce rêve peut exprimer la peur de perdre la confiance de quelqu’un ou de voir ta confiance trahie. Il ne prouve pas qu’il y a eu une infidélité.';
+    if(/meilleure? (?:amie?|copine?)/.test(story))reflection='La présence de ta meilleure amie peut rendre cette scène encore plus douloureuse. Deux liens importants pour toi sont en jeu dans le même rêve.';
+    astro='En astrologie, la Lune représente ce qui nous rassure. Ici, tu peux penser à ce qui t’aide à faire confiance à quelqu’un.';
+  }else if(loss||absent){
+    opening='Imaginer une absence peut faire ressortir la place que quelqu’un occupe dans ta vie. Si cette personne te manque déjà, le rêve a aussi pu raviver ce manque. Il n’annonce rien sur l’avenir.';
+  }else if(former){
+    title='Le retour de ton ex';
+    opening='Revoir ton ex peut te rappeler une époque de ta vie ou une habitude que vous partagiez. Tu peux être touchée par ce souvenir sans avoir envie de reprendre cette relation.';
+  }else if(family){
+    opening='La présence de '+family[1].replace(/^ma /,'ta ').replace(/^mon /,'ton ')+' peut te rappeler la place que tu avais dans ta famille à ce moment-là. Un geste familier peut suffire à faire revenir ce que tu ressentais alors.';
+  }else if(/\b(?:mer|plage|eau)\b/.test(story)){
+    opening='Pour comprendre ce que l’eau représente pour toi, la façon dont tu la vivais compte. Regarder la mer depuis la plage et se sentir emportée par une vague sont deux expériences très différentes.';
+  }else{
+    title='Une première piste';
+    opening='Il me manque un peu de contexte pour comprendre ce rêve. '+(detail?'Tu as retenu ce détail. À quoi te fait-il penser dans ta vie en ce moment ?':'Quel moment t’a le plus marquée ?');
+    reflection='';
+  }
+  return {date:new Date().toDateString(),text,title,detail,feeling,area,opening,reflection,astro,stamp:new Date().toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
 }
 function renderReading(host,night){
   const box=host.querySelector('.lecture,.letter');
   box.classList.toggle('coffee',night.text===example);
   host.querySelector('h3').textContent=night.title;
   if(host===pageOf('lecture'))query('#echoNight').hidden=!night.detail||night.detail===night.text;
-  host.querySelector('.kick,.app-kick').textContent=['Ton rêve',night.feeling,night.area].filter(Boolean).join(' · ');
+  host.querySelector('.kick,.app-kick').textContent='Une lecture possible';
   const quote=el('details','');
   quote.append(el('summary','Relire mes mots'),el('blockquote','« '+night.text+' »'));
   box.replaceChildren(el('p',night.opening));
   if(night.reflection)box.append(el('p',night.reflection));
 
-  const astro=el('p',lunarPrompt);
+  const astro=el('p',night.astro);
   const more=el('details','');
   more.append(el('summary','Le lien avec l’astrologie'),astro);
   box.append(quote,more);
@@ -1449,8 +1483,8 @@ for(const [x,y,w] of [[11,38,43],[76,34,26],[80,51,55],[23,54,19],[64,29,12]]){
 function displayNight(n){
   q('#labelRead').textContent=[n.stamp,n.feeling].filter(Boolean).join(' · ');
   q('#readTitle').textContent=n.title;
-  const box=q('#readBody');box.replaceChildren(el('p',n.opening));
-  for(const [label,body] of [['Mes mots',n.text],['Mon détail',n.detail],['Au réveil',n.reflection],['Et l’astrologie ?',lunarPrompt]]){
+  const box=q('#readBody');box.replaceChildren(el('p',n.opening));if(n.reflection)box.append(el('p',n.reflection));
+  for(const [label,body] of [['Mes mots',n.text],['Mon détail',n.detail],['Le lien avec l’astrologie',n.astro]]){
     if(!body)continue;
     const d=el('details','');d.append(el('summary',label),el('p',body));box.append(d);
   }
@@ -1487,7 +1521,7 @@ function calendar(){
 function astro(natal){
   q('#birth').setAttribute('aria-pressed',String(natal));q('#tonight').setAttribute('aria-pressed',String(!natal));
   q('#astroTitle').textContent=natal?'Mon thème de naissance':'La Lune de cette nuit';
-  q('#astroCopy').textContent=natal?'C’est la position des astres au moment de ta naissance. En astrologie, la Lune représente notamment tes besoins affectifs.':'Les astres se déplacent. On compare leur position pendant ton rêve à celle de ta naissance. Ce prototype ne calcule pas encore ces positions.';
+  q('#astroCopy').textContent=natal?'Ton thème de naissance est une carte du ciel au moment où tu es née. En astrologie, la Lune représente ce qui te rassure.':'Les astres se déplacent. On compare leur position pendant ton rêve à celle de ta naissance. Ce prototype ne calcule pas encore ces positions.';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)q('.ring').animate([{scale:.68,opacity:.2},{scale:1,opacity:1}],{duration:720});
 }
 q('#birth').onclick=()=>astro(true);q('#tonight').onclick=()=>astro(false);
@@ -1501,6 +1535,9 @@ q('#cancel').onclick=()=>{
 function openInside(id){
   const name=query('#nameInput').value.trim();
   q('main').dataset.palette=tell.dataset.theme;
+  const orb=q('#orb');
+  if(id==='sky')q('.orbitFrame').append(orb);
+  else if(orb.parentElement!==q('main'))q('main').append(orb);
   q('main').className=id;
   q('#first').textContent=name?', '+name+'.':'.';
   q('#meName').textContent=name||'Moi';
